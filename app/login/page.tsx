@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function LoginPage(){return <main className="page"><Link className="back-link" href="/">← BOOKVERSE</Link><p className="eyebrow" style={{marginTop:42}}>MEMBER ACCESS</p><h1>Welcome back.</h1><div className="book-panel"><h2>Member sign-in is coming soon.</h2><p className="muted">Authentication will be enabled after the account and access flows are fully configured.</p><Link className="text-link" href="/books">Browse books ↗</Link></div></main>}

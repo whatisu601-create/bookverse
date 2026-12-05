@@ -1,52 +1,12 @@
+import Link from "next/link";
+
+const links = [{href:"/books",label:"Explore books"},{href:"/library",label:"My library"},{href:"/login",label:"Sign in"}];
 
 export default function Home() {
-  return (
-    <main style={{
-      minHeight: "100vh",
-      background: "#0b0d12",
-      color: "#f4f0e8",
-      fontFamily: "Georgia, serif",
-      padding: "40px",
-    }}>
-      <header style={{
-        color: "#d7b879",
-        letterSpacing: "5px",
-        fontFamily: "Arial",
-      }}>
-        BOOKVERSE
-      </header>
-
-      <section style={{
-        maxWidth: "900px",
-        margin: "100px auto",
-      }}>
-        <p style={{color: "#d7b879"}}>
-          A UNIVERSE OF IDEAS
-        </p>
-        <h1 style={{fontSize: "64px"}}>
-          Stories that move you.
-        </h1>
-        <p style={{
-          color: "#aab1bd",
-          fontSize: "18px",
-          lineHeight: 1.8,
-        }}>
-          Discover thoughtful digital books for
-          curious minds, ambitious builders, and
-          lifelong learners.
-        </p>
-        <a href="/book/the-one-person-business"
-          style={{
-            display: "inline-block",
-            background: "#d7b879",
-            color: "#17130d",
-            padding: "15px 25px",
-            textDecoration: "none",
-            marginTop: "20px",
-          }}>
-          EXPLORE BOOKS
-        </a>
-      </section>
-    </main>
-  );
+  return <main className="site-shell">
+    <nav className="nav"><Link className="wordmark" href="/">BOOKVERSE<span>®</span></Link><div className="nav-links">{links.map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}<Link className="cart-link" href="/cart">Bag ↗</Link></div></nav>
+    <section className="hero"><div className="eyebrow"><span className="eyebrow-line"/> THE DIGITAL BOOKSTORE FOR CURIOUS MINDS</div><h1>Ideas worth<br/><em>getting lost in.</em></h1><p className="hero-copy">A considered collection of digital books for curious minds, independent thinkers, and people building what comes next.</p><div className="hero-actions"><Link className="button button-gold" href="/books">Discover the collection <span>↗</span></Link><Link className="text-link" href="/books">Browse all books</Link></div><div className="hero-foot"><span>READ. LEARN. BECOME.</span><span>INDEPENDENT IDEAS · DIGITAL EDITIONS</span></div></section>
+    <section className="intro"><div><p className="eyebrow">A WORLD OF KNOWLEDGE</p><h2>Good ideas have<br/><em>a place here.</em></h2></div><div className="intro-copy"><p>BOOKVERSE brings useful ideas and compelling perspectives together in one thoughtful digital space. Explore the catalogue and find your next read.</p><Link className="text-link" href="/books">Explore the bookstore ↗</Link></div></section>
+    <footer className="footer"><Link className="wordmark" href="/">BOOKVERSE<span>®</span></Link><span>© {new Date().getFullYear()} BOOKVERSE. ALL RIGHTS RESERVED.</span><span>DIGITAL BOOKS, BIG IDEAS.</span></footer>
+  </main>;
 }

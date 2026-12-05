@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function LibraryPage(){return <main className="page"><Link className="back-link" href="/">← BOOKVERSE</Link><p className="eyebrow" style={{marginTop:42}}>YOUR BOOKSHELF</p><h1>Your library.</h1><div className="book-panel"><h2>Your digital library is getting ready.</h2><p className="muted">Sign-in and verified purchase access will be connected before downloads are enabled.</p><Link className="text-link" href="/login">Go to sign in ↗</Link></div></main>}
