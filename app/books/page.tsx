@@ -22,12 +22,7 @@ export default async function BooksPage() {
 
       <div className="catalog-grid">
         <article className="catalog-card">
-          <div
-            className="catalog-cover"
-            role="img"
-            aria-label="The One-Person Business book cover"
-            style={{ backgroundImage: `url("${comingSoonBook.cover}")` }}
-          />
+          <div className="catalog-cover" role="img" aria-label="The One-Person Business book cover" style={{ backgroundImage: `url("${comingSoonBook.cover}")` }} />
           <div className="catalog-details">
             <p className="eyebrow">BOOKVERSE ORIGINALS · COMING SOON</p>
             <h2>{comingSoonBook.title}</h2>
@@ -36,14 +31,11 @@ export default async function BooksPage() {
             <Link className="text-link" href="/coming-soon">Preview this book ↗</Link>
           </div>
         </article>
-
         {books.map((book) => (
           <article className="catalog-card" key={book.id}>
-            {book.cover_image_url ? (
-              <div className="catalog-cover" role="img" aria-label={`${book.title} book cover`} style={{ backgroundImage: `url("${book.cover_image_url}")` }} />
-            ) : <div className="catalog-cover catalog-cover-empty" />}
+            {book.cover_image_url ? <div className="catalog-cover" role="img" aria-label={`${book.title} book cover`} style={{ backgroundImage: `url("${book.cover_image_url}")` }} /> : <div className="catalog-cover catalog-cover-empty" />}
             <div className="catalog-details">
-              <p className="eyebrow">{book.category ?? "DIGITAL EDITION"}</p>
+              <p className="eyebrow">DIGITAL EDITION</p>
               <h2>{book.title}</h2>
               {book.subtitle && <p className="muted">{book.subtitle}</p>}
               <p className="muted">By {book.author ?? "BOOKVERSE"}</p>
