@@ -121,7 +121,7 @@
 .book-scene{--tilt-x:0deg;--tilt-y:0deg}
 .scene-book-main{transition:filter .35s ease}
 .book-scene .scene-book-main{transform:rotateY(calc(-22deg + var(--tilt-x))) rotateX(calc(5deg + var(--tilt-y))) rotateZ(-4deg) translateZ(40px)}
-.book-scene .scene-book-left{transform:translate(-128px,48px) rotateY(calc(25deg + var(--tilt-x) * -.45)) rotateZ(-15deg) translateZ(-45px)}
-.book-scene .scene-book-right{transform:translate(140px,55px) rotateY(calc(-34deg + var(--tilt-x) * -.35)) rotateZ(13deg) translateZ(-75px)}
+.book-scene .scene-book-left{transform:translate(-128px,48px) rotateY(calc(25deg + var(--tilt-left))) rotateZ(-15deg) translateZ(-45px)}
+.book-scene .scene-book-right{transform:translate(140px,55px) rotateY(calc(-34deg + var(--tilt-right))) rotateZ(13deg) translateZ(-75px)}
 @media(max-width:520px){.book-scene .scene-book-left{transform:translate(-105px,42px) rotateY(25deg) rotateZ(-15deg) translateZ(-45px)}.book-scene .scene-book-right{transform:translate(112px,48px) rotateY(-34deg) rotateZ(13deg) translateZ(-75px)}}
 @media(prefers-reduced-motion:reduce){.book-scene .scene-book-main,.book-scene .scene-book-left,.book-scene .scene-book-right{transition:none!important}}
