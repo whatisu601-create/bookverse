@@ -65,6 +65,7 @@ export default function BookModel3D({title,coverUrl,className=""}:Props){
   useEffect(()=>{
     const canvas=canvasRef.current;if(!canvas)return;
     const gl=canvas.getContext("webgl",{alpha:true,antialias:true,powerPreference:"high-performance"});if(!gl)return;
+    const context:WebGLRenderingContext=gl;
     const compile=(type:number,src:string)=>{const s=gl.createShader(type);if(!s)return null;gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null;};
     const vs=compile(gl.VERTEX_SHADER,vsSource),fs=compile(gl.FRAGMENT_SHADER,fsSource);if(!vs||!fs){if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);return;}
     const program=gl.createProgram();if(!program){gl.deleteShader(vs);gl.deleteShader(fs);return;}
@@ -85,7 +86,7 @@ export default function BookModel3D({title,coverUrl,className=""}:Props){
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const resize=()=>{const rect=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.max(1,Math.floor(rect.width*d));canvas.height=Math.max(1,Math.floor(rect.height*d));gl.viewport(0,0,canvas.width,canvas.height);render(performance.now());};
     const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
-    function render(ms:number){if(!alive||!visible)return;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const drift=reduced?0:Math.sin(ms*.0006)*.035;gl.uniform2f(rotation,pointer.current.x+drift,pointer.current.y);gl.uniform1f(hasCover,has);gl.drawArrays(gl.TRIANGLES,0,36);}
+    function render(ms:number){if(!alive||!visible)return;context.clearColor(0,0,0,0);context.clear(context.COLOR_BUFFER_BIT|context.DEPTH_BUFFER_BIT);const drift=reduced?0:Math.sin(ms*.0006)*.035;context.uniform2f(rotation,pointer.current.x+drift,pointer.current.y);context.uniform1f(hasCover,has);context.drawArrays(context.TRIANGLES,0,36);}
     const tick=(ms:number)=>{render(ms);if(alive&&visible&&!reduced)raf=requestAnimationFrame(tick);};
     const start=()=>{if(!alive||!visible||reduced||raf)return;raf=requestAnimationFrame(tick);};
     const move=(e:PointerEvent)=>{if(e.pointerType!=="mouse"&&!dragging)return;const r=canvas.getBoundingClientRect();pointer.current={x:((e.clientX-r.left)/r.width-.5)*.75,y:((e.clientY-r.top)/r.height-.5)*-.5};if(reduced)render(performance.now());};
