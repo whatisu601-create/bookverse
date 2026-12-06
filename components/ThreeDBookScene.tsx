@@ -87,13 +87,14 @@ export default function ThreeDBookScene() {
       scale:gl.getUniformLocation(program,"uScale"),
       offset:gl.getUniformLocation(program,"uOffset"),
       turn:gl.getUniformLocation(program,"uTurn"),
-      spin:gl.getUniformLocation(program,"uSpin"),\n      tint:gl.getUniformLocation(program,"uTint")
+      spin:gl.getUniformLocation(program,"uSpin"),
+      tint:gl.getUniformLocation(program,"uTint")
     };
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
     const books = [
-      { at:[-1.05,-0.02,-0.15], size:[0.72,1.02,0.13], turn:-0.28, spin:0.05 },
-      { at:[0.02,0.18,0.22], size:[0.78,1.16,0.15], turn:0.22, spin:-0.04 },
-      { at:[1.06,-0.08,-0.12], size:[0.70,0.98,0.13], turn:0.48, spin:0.08 }
+      { at:[-1.05,-0.02,-0.15], size:[0.72,1.02,0.13], turn:-0.28, spin:0.05, tint:[0.82,1.02,0.76] },
+      { at:[0.02,0.18,0.22], size:[0.78,1.16,0.15], turn:0.22, spin:-0.04, tint:[1.22,1.05,0.78] },
+      { at:[1.06,-0.08,-0.12], size:[0.70,0.98,0.13], turn:0.48, spin:0.08, tint:[0.78,0.88,1.2] }
     ];
     let frame = 0, raf = 0;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -112,6 +113,7 @@ export default function ThreeDBookScene() {
         gl.uniform3f(uniforms.scale,book.size[0],book.size[1],book.size[2]);
         gl.uniform3f(uniforms.offset,book.at[0],book.at[1]+bob,book.at[2]);
         gl.uniform1f(uniforms.spin,book.turn + (reduced ? 0 : Math.sin(t+i)*0.025));
+        gl.uniform3f(uniforms.tint,book.tint[0],book.tint[1],book.tint[2]);
         gl.drawArrays(gl.TRIANGLES,0,36);
       });
       frame++; raf = window.requestAnimationFrame(render);
