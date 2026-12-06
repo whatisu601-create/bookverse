@@ -1,3 +1,4 @@
+import BookModel3D from "../../components/BookModel3D";
 import Link from "next/link";
 
 export const metadata = {
@@ -11,13 +12,9 @@ export default function ComingSoonPage() {
       <Link className="back-link" href="/books">← BACK TO THE COLLECTION</Link>
       <section className="preview-layout preview-layout-3d">
         <div className="preview-book-stage">
-          <div className="preview-book-3d">
-            <div className="preview-book-pages"/>
-            <div className="preview-book-spine"/>
-            <div className="preview-cover" role="img" aria-label="The One-Person Business book cover" style={{ backgroundImage: 'url("https://vviusaelmkvoelqnckcp.supabase.co/storage/v1/object/public/book-covers./One-Person%20Business_%20Build%20and%20Grow.png")' }}/>
-          </div>
+          <BookModel3D title="The One-Person Business" coverUrl="https://vviusaelmkvoelqnckcp.supabase.co/storage/v1/object/public/book-covers./One-Person%20Business_%20Build%20and%20Grow.png" className="product-book-canvas"/>
           <div className="product-book-shadow"/>
-          <span className="product-stage-label">BOOKVERSE ORIGINALS / VOL. 001</span>
+          <span className="product-stage-label">BOOKVERSE ORIGINALS / VOL. 001 · REAL-TIME 3D</span>
         </div>
         <div className="preview-copy">
           <p className="eyebrow">BOOKVERSE ORIGINALS · COMING SOON</p>
