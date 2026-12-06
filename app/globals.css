@@ -192,3 +192,19 @@
 .library-room-immersive .library-room-caption{z-index:4}
 @media(max-width:700px){.library-room-immersive{min-height:390px}.library-shelf-3d{left:3%;right:3%;top:16%;height:64%;gap:0}.library-book-model{height:68%}.library-model-title{font-size:6px;bottom:-18px}.library-shelf-plank{bottom:19%;left:3%;right:3%}.library-room-immersive .library-room-caption{left:10px;right:10px;font-size:6px}}
 @media(prefers-reduced-motion:reduce){.library-model-slot{transition:none}.library-model-slot:hover{transform:none}}
+
+
+/* Editorial catalogue discovery controls */
+.catalog-tools{margin-top:38px;max-width:760px}
+.catalog-search-label{display:block;color:var(--gold);font-size:9px;letter-spacing:.18em;margin-bottom:10px}
+.catalog-search-row{display:flex;gap:10px}
+.catalog-search-row input{flex:1;min-width:0;background:#111412;border:1px solid #494438;color:var(--text);padding:16px 18px;font:inherit;font-size:13px;outline:none}
+.catalog-search-row input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(213,183,121,.12)}
+.catalog-search-row input::placeholder{color:#77766f}
+.catalog-search-row .button{border:0;cursor:pointer}
+.catalog-categories{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 10px}
+.catalog-category{border:1px solid var(--line);padding:9px 13px;color:#b8b4a9;font-size:10px;letter-spacing:.06em;transition:background .2s,border-color .2s,color .2s}
+.catalog-category:hover,.catalog-category.active{border-color:var(--gold);color:var(--gold);background:rgba(213,183,121,.07)}
+.catalog-result-note{font-size:11px;color:var(--muted);margin:18px 0}
+.catalog-result-note a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.catalog-search-row{flex-direction:column}.catalog-search-row .button{justify-content:center}.catalog-categories{gap:7px}}
