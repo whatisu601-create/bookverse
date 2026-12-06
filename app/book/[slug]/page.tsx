@@ -15,7 +15,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
   const book = await getPublishedBook(slug);
   if (!book) notFound();
   const previewImages = (book.preview_image_urls ?? []).filter(Boolean);
-  const publicFreeEdition = book.slug === "the-one-person-business" && book.price === 0;
+  const publicFreeEdition = book.slug === "the-one-person-business" && Number(book.price) === 0;
 
   return (
     <main className="page product-page">
@@ -50,7 +50,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
           <Detail label="LANGUAGE" value={book.language}/>
           <Detail label="PUBLISHER" value={book.publisher}/>
           <Detail label="ISBN" value={book.isbn}/>
-          <Detail label="EDITION PRICE" value={book.price===0 ? "FREE" : book.price!==null ? `${book.currency ?? "USD"} ${Number(book.price).toFixed(2)}` : null}/>
+          <Detail label="EDITION PRICE" value={Number(book.price)===0 ? "FREE" : book.price!==null ? `${book.currency ?? "USD"} ${Number(book.price).toFixed(2)}` : null}/>
         </div>
       </section>
 
