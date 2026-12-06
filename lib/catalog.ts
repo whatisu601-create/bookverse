@@ -16,7 +16,20 @@ export type Book = {
   cover_image_url: string | null;
 };
 
+export type Category = { name: string; slug: string };
+
 const bookFields = "id,title,slug,subtitle,author,description,price,cover_image_url";
+
+export async function getCategories(): Promise<Category[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase.from("categories")
+    .select("name,slug").order("sort_order", { ascending: true });
+  if (error) {
+    console.error("BOOKVERSE categories:", error.message);
+    return [];
+  }
+  return (data ?? []) as Category[];
+}
 
 export async function getPublishedBooks(options: { query?: string; category?: string } = {}): Promise<Book[]> {
   if (!supabase) return [];
@@ -32,9 +45,9 @@ export async function getPublishedBooks(options: { query?: string; category?: st
   }
 
   if (options.category) {
-    const { data: category } = await supabase.from("categories")
+    const { data: category, error: categoryError } = await supabase.from("categories")
       .select("id").eq("slug", options.category).maybeSingle();
-    if (!category) return [];
+    if (categoryError || !category) return [];
     const { data: links, error: linkError } = await supabase.from("book_categories")
       .select("book_id").eq("category_id", category.id);
     if (linkError) {
