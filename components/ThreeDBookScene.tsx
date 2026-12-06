@@ -1,8 +1,21 @@
 "use client";
 
 export default function ThreeDBookScene() {
+  function tiltScene(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "touch") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    event.currentTarget.style.setProperty("--tilt-x", `${x * 13}deg`);
+    event.currentTarget.style.setProperty("--tilt-y", `${-y * 10}deg`);
+  }
+  function resetScene(event: React.PointerEvent<HTMLDivElement>) {
+    event.currentTarget.style.setProperty("--tilt-x", "0deg");
+    event.currentTarget.style.setProperty("--tilt-y", "0deg");
+  }
+
   return (
-    <div className="book-scene" role="img" aria-label="A floating arrangement of three dimensional digital books in a softly lit virtual library">
+    <div className="book-scene" onPointerMove={tiltScene} onPointerLeave={resetScene} role="img" aria-label="An interactive floating arrangement of three dimensional digital books in a softly lit virtual library">
       <div className="scene-halo" />
       <div className="scene-orbit scene-orbit-one" />
       <div className="scene-orbit scene-orbit-two" />
