@@ -1,2 +1,17 @@
 import Link from "next/link";
-export default function LoginPage(){return <main className="page"><Link className="back-link" href="/">← BOOKVERSE</Link><p className="eyebrow" style={{marginTop:42}}>MEMBER ACCESS</p><h1>Welcome back.</h1><div className="book-panel"><h2>Member sign-in is coming soon.</h2><p className="muted">Authentication will be enabled after the account and access flows are fully configured.</p><Link className="text-link" href="/books">Browse books ↗</Link></div></main>}
+import MemberAccess from "../../components/MemberAccess";
+
+export const metadata = { title: "Member Access" };
+
+export default function LoginPage(){
+  return <main className="page member-page">
+    <Link className="back-link" href="/">← BOOKVERSE</Link>
+    <section className="member-page-heading">
+      <p className="eyebrow">A PLACE FOR YOUR IDEAS</p>
+      <h1>Your BOOKVERSE.<br/><em>Your library.</em></h1>
+      <p className="muted">A personal space for the digital editions you choose to keep.</p>
+    </section>
+    <MemberAccess/>
+    <p className="member-page-footnote"><Link href="/books">Explore the collection ↗</Link></p>
+  </main>;
+}
