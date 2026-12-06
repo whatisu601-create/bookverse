@@ -33,7 +33,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
           <p className="muted">By {book.author ?? "BOOKVERSE"}</p>
           <div className="product-divider" />
           <p className="muted product-description">{book.description ?? "Discover this digital edition from BOOKVERSE."}</p>
-          <p className="notice">Purchases are not enabled yet. This book is displayed for catalogue preview only.</p>
+          <p className="notice">{book.price === 0 ? "FREE EDITION · Download access will appear here after the release and distribution permissions are approved." : "Purchases are not enabled yet. This book is displayed for catalogue preview only."}</p>
           <Link className="button button-outline" href="/books">Back to the collection ↗</Link>
         </div>
       </section>
@@ -46,7 +46,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
           <Detail label="LANGUAGE" value={book.language}/>
           <Detail label="PUBLISHER" value={book.publisher}/>
           <Detail label="ISBN" value={book.isbn}/>
-          <Detail label="LIST PRICE" value={book.price!==null ? `${book.currency ?? "USD"} ${Number(book.price).toFixed(2)}` : null}/>
+          <Detail label="EDITION PRICE" value={book.price===0 ? "FREE" : book.price!==null ? `${book.currency ?? "USD"} ${Number(book.price).toFixed(2)}` : null}/>
         </div>
       </section>
 
