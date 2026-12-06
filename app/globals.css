@@ -160,3 +160,12 @@
 .book-scene-webgl .scene-caption{z-index:4}
 @media(max-width:700px){.book-scene-webgl{min-height:420px}.webgl-label-left{left:2%}.webgl-label-right{right:2%}}
 @media(prefers-reduced-motion:reduce){.bookverse-webgl-canvas{animation:none}}
+
+
+/* Persistent real-time 3D architecture behind every BookVerse route */
+.bookverse-world-webgl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.48}
+.world-shell{isolation:isolate}
+.world-atmosphere{z-index:-1}
+.world-content{z-index:1}
+@media(max-width:700px){.bookverse-world-webgl{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.bookverse-world-webgl{opacity:.24}}
