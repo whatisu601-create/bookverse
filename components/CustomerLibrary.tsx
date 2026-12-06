@@ -33,8 +33,10 @@ export default function CustomerLibrary(){
       setLoading(true);setError("");
       const {data,error:queryError}=await supabase.from("orders")
         .select("id,currency,total,created_at,order_items(id,title_snapshot,unit_price,quantity)")
+        .eq("user_id",session.user.id)
         .eq("status","paid")
-        .order("created_at",{ascending:false});
+        .order("created_at",{ascending:false})
+        .limit(50);
       if(!active)return;
       if(queryError)setError("Your purchase history could not be loaded. Please refresh and try again.");
       else setOrders((data??[]) as PurchaseOrder[]);
