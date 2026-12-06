@@ -14,11 +14,18 @@ export type Book = {
   description: string | null;
   price: number | null;
   cover_image_url: string | null;
+  format: string | null;
+  page_count: number | null;
+  language: string | null;
+  publisher: string | null;
+  isbn: string | null;
+  currency: string | null;
+  preview_image_urls: string[] | null;
 };
 
 export type Category = { name: string; slug: string };
 
-const bookFields = "id,title,slug,subtitle,author,description,price,cover_image_url";
+const bookFields = "id,title,slug,subtitle,author,description,price,cover_image_url,format,page_count,language,publisher,isbn,currency,preview_image_urls";
 
 export async function getCategories(): Promise<Category[]> {
   if (!supabase) return [];
