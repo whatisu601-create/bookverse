@@ -355,3 +355,10 @@
 .book-model-fallback-note{font-size:7px;letter-spacing:.16em;color:#c5ae7c}
 .book-model-frame.is-webgl-ready .book-model-fallback{display:none}
 @media(max-width:700px){.book-model-frame{min-height:220px}.book-model-fallback{width:min(54%,160px);height:min(70%,210px)}}
+
+.book-model-frame:not(.is-webgl-ready)>canvas{opacity:0}
+.book-model-fallback-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.book-model-fallback:has(.book-model-fallback-image){padding:0}
+.book-model-fallback:has(.book-model-fallback-image):before{z-index:1;inset:10px;border-color:rgba(238,215,172,.52);box-shadow:inset 0 0 24px rgba(0,0,0,.12)}
+.book-model-fallback:has(.book-model-fallback-image) .book-model-fallback-mark,.book-model-fallback:has(.book-model-fallback-image) .book-model-fallback-title{display:none}
+.book-model-fallback:has(.book-model-fallback-image) .book-model-fallback-note{position:absolute;z-index:2;bottom:17px;padding:5px 8px;background:rgba(20,22,18,.76);color:#f0e6d1}
