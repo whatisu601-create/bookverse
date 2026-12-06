@@ -61,29 +61,41 @@ function geometry(){
 
 export default function BookModel3D({title,coverUrl,className=""}:Props){
   const canvasRef=useRef<HTMLCanvasElement>(null);
-  const pointer=useRef({x:-0.22,y:0.12});
+  const pointer=useRef({x:-.22,y:.12});
   useEffect(()=>{
     const canvas=canvasRef.current;if(!canvas)return;
     const gl=canvas.getContext("webgl",{alpha:true,antialias:true,powerPreference:"high-performance"});if(!gl)return;
     const compile=(type:number,src:string)=>{const s=gl.createShader(type);if(!s)return null;gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null;};
-    const vs=compile(gl.VERTEX_SHADER,vsSource),fs=compile(gl.FRAGMENT_SHADER,fsSource);if(!vs||!fs)return;
-    const program=gl.createProgram();if(!program)return;gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;gl.useProgram(program);
-    const g=geometry();
-    const bind=(name:string,data:Float32Array,size:number)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,0,0);};
+    const vs=compile(gl.VERTEX_SHADER,vsSource),fs=compile(gl.FRAGMENT_SHADER,fsSource);if(!vs||!fs){if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);return;}
+    const program=gl.createProgram();if(!program){gl.deleteShader(vs);gl.deleteShader(fs);return;}
+    gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS)){gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);return;}
+    gl.useProgram(program);
+    const g=geometry(),buffers:WebGLBuffer[]=[];
+    const bind=(name:string,data:Float32Array,size:number)=>{const b=gl.createBuffer();if(!b)return;buffers.push(b);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,0,0);};
     bind("aPosition",g.p,3);bind("aNormal",g.n,3);bind("aUv",g.uv,2);bind("aFront",g.front,1);
     const rotation=gl.getUniformLocation(program,"uRotation"),hasCover=gl.getUniformLocation(program,"uHasCover"),sampler=gl.getUniformLocation(program,"uCover");
-    const texture=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([105,83,48,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(sampler,0);
-    let has=0,alive=true;
-    if(coverUrl){const img=new Image();img.crossOrigin="anonymous";img.onload=()=>{if(!alive)return;gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);has=1;};img.src=coverUrl;}
-    gl.enable(gl.DEPTH_TEST);gl.uniform1i(sampler,0);
+    const texture=gl.createTexture();if(!texture)return;
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([105,83,48,255]));
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(sampler,0);
+    let has=0,alive=true,raf=0,visible=!document.hidden,dragging=false;
+    let lastPointerId:number|null=null;
+    if(coverUrl){const img=new Image();img.crossOrigin="anonymous";img.onload=()=>{if(!alive)return;gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);has=1;render(performance.now());};img.src=coverUrl;}
+    gl.enable(gl.DEPTH_TEST);
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const resize=()=>{const rect=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.6);canvas.width=Math.max(1,Math.floor(rect.width*d));canvas.height=Math.max(1,Math.floor(rect.height*d));gl.viewport(0,0,canvas.width,canvas.height);};
+    const resize=()=>{const rect=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.max(1,Math.floor(rect.width*d));canvas.height=Math.max(1,Math.floor(rect.height*d));gl.viewport(0,0,canvas.width,canvas.height);render(performance.now());};
     const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
-    const move=(e:PointerEvent)=>{if(e.pointerType==="touch")return;const r=canvas.getBoundingClientRect();pointer.current={x:((e.clientX-r.left)/r.width-.5)*.75,y:((e.clientY-r.top)/r.height-.5)*-.5};};
-    const leave=()=>{pointer.current={x:-.22,y:.12};};
-    canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerleave",leave);
-    let raf=0;const draw=(ms:number)=>{gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const drift=reduced?0:Math.sin(ms*.0006)*.035;gl.uniform2f(rotation,pointer.current.x+drift,pointer.current.y);gl.uniform1f(hasCover,has);gl.drawArrays(gl.TRIANGLES,0,36);raf=requestAnimationFrame(draw);};raf=requestAnimationFrame(draw);
-    return()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect();canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerleave",leave);gl.deleteTexture(texture);gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
+    function render(ms:number){if(!alive||!visible)return;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const drift=reduced?0:Math.sin(ms*.0006)*.035;gl.uniform2f(rotation,pointer.current.x+drift,pointer.current.y);gl.uniform1f(hasCover,has);gl.drawArrays(gl.TRIANGLES,0,36);}
+    const tick=(ms:number)=>{render(ms);if(alive&&visible&&!reduced)raf=requestAnimationFrame(tick);};
+    const start=()=>{if(!alive||!visible||reduced||raf)return;raf=requestAnimationFrame(tick);};
+    const move=(e:PointerEvent)=>{if(e.pointerType!=="mouse"&&!dragging)return;const r=canvas.getBoundingClientRect();pointer.current={x:((e.clientX-r.left)/r.width-.5)*.75,y:((e.clientY-r.top)/r.height-.5)*-.5};if(reduced)render(performance.now());};
+    const down=(e:PointerEvent)=>{if(e.pointerType==="mouse")return;dragging=true;lastPointerId=e.pointerId;canvas.setPointerCapture(e.pointerId);move(e);};
+    const up=(e:PointerEvent)=>{if(lastPointerId!==e.pointerId)return;dragging=false;lastPointerId=null;pointer.current={x:-.22,y:.12};if(reduced)render(performance.now());};
+    const leave=()=>{if(dragging)return;pointer.current={x:-.22,y:.12};if(reduced)render(performance.now());};
+    const visibility=()=>{visible=!document.hidden;if(!visible){cancelAnimationFrame(raf);raf=0;}else{render(performance.now());start();}};
+    canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerdown",down);canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);canvas.addEventListener("pointerleave",leave);document.addEventListener("visibilitychange",visibility);
+    render(performance.now());start();
+    return()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect();canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerdown",down);canvas.removeEventListener("pointerup",up);canvas.removeEventListener("pointercancel",up);canvas.removeEventListener("pointerleave",leave);document.removeEventListener("visibilitychange",visibility);gl.deleteTexture(texture);buffers.forEach(b=>gl.deleteBuffer(b));gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
   },[coverUrl]);
-  return <canvas ref={canvasRef} className={className} role="img" aria-label={`Interactive real-time 3D book model: ${title}`}/>;
+  return <canvas ref={canvasRef} className={className} role="img" aria-label={`Interactive real-time 3D book model: ${title}`} />;
 }
