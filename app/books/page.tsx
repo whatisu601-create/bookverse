@@ -1,3 +1,4 @@
+import BookModel3D from "../../components/BookModel3D";
 import Link from "next/link";
 import { getPublishedBooks } from "../../lib/catalog";
 
@@ -12,9 +13,7 @@ const comingSoonBook = {
 
 function BookCover({ title, image }: { title: string; image?: string | null }) {
   return <div className="catalog-book-stage">
-    <div className="catalog-book-object">
-      <div className={image ? "catalog-cover" : "catalog-cover catalog-cover-empty"} role="img" aria-label={`${title} book cover`} style={image ? { backgroundImage: `url("${image}")` } : undefined} />
-    </div>
+    <BookModel3D title={title} coverUrl={image} className="catalog-book-canvas" />
     <span className="catalog-book-shadow" />
   </div>;
 }
