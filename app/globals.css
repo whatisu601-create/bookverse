@@ -287,3 +287,24 @@
 .catalog-empty-state h2{font:500 clamp(26px,4vw,38px) 'Playfair Display',Georgia,serif;margin:12px 0 6px}
 .catalog-empty-state .muted{font-size:13px;max-width:430px}
 .catalog-empty-state .text-link{margin-top:12px;color:var(--gold)}
+
+
+/* Read-only catalogue readiness audit */
+.admin-audit-list{display:grid;gap:12px;margin-top:22px}
+.admin-audit-book{padding:20px;border:1px solid var(--line);background:rgba(255,255,255,.018)}
+.admin-audit-title{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.admin-audit-title>div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+.admin-audit-title h3{font:500 21px 'Playfair Display',Georgia,serif;margin:0}
+.admin-audit-title p{grid-column:2;margin:4px 0 0;font-size:12px;overflow-wrap:anywhere}
+.admin-status-live,.admin-status-draft{font-size:9px;letter-spacing:.14em;padding:7px 9px;border:1px solid var(--line);white-space:nowrap}
+.admin-status-live{color:#c7d5a5;border-color:rgba(178,195,132,.35)}
+.admin-status-draft{color:#d2b98a}
+.admin-audit-progress{display:flex;align-items:center;gap:14px;margin:20px 0 12px;font-size:11px;color:var(--muted)}
+.admin-audit-progress>span{min-width:116px}
+.admin-audit-progress>div{height:3px;background:rgba(255,255,255,.1);flex:1;overflow:hidden}
+.admin-audit-progress i{display:block;height:100%;background:var(--gold)}
+.admin-audit-checks{display:flex;flex-wrap:wrap;gap:7px}
+.admin-audit-checks span{font-size:10px;letter-spacing:.04em;padding:6px 8px;border:1px solid var(--line)}
+.audit-check-ok{color:#c7d5a5}.audit-check-missing{color:#d2b98a}
+.admin-audit-footnote{font-size:11px;color:var(--muted);margin:14px 0 0}
+@media(max-width:560px){.admin-audit-book{padding:15px}.admin-audit-title h3{font-size:17px}.admin-audit-progress{align-items:flex-start;flex-direction:column;gap:8px}.admin-audit-progress>div{width:100%;flex:auto}}
