@@ -38,7 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><div className="world-shell"><div className="world-atmosphere" aria-hidden="true"><span className="world-orbit world-orbit-one" /><span className="world-orbit world-orbit-two" /><span className="world-light world-light-one" /><span className="world-light world-light-two" /><span className="world-floor" /></div><div className="world-content">{children}</div></div></body>
     </html>
   );
 }
