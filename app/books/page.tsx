@@ -67,11 +67,11 @@ export default async function BooksPage({ searchParams }: { searchParams: Promis
         <article className="catalog-card">
           <BookCover title={comingSoonBook.title} image={comingSoonBook.cover} />
           <div className="catalog-details">
-            <p className="eyebrow">BOOKVERSE ORIGINALS · COMING SOON</p>
+            <p className="eyebrow">BOOKVERSE ORIGINALS · FREE EDITION IN PREPARATION</p>
             <h2>{comingSoonBook.title}</h2>
             <p className="muted">{comingSoonBook.subtitle}</p>
             <p className="muted">By {comingSoonBook.author}</p>
-            <Link className="text-link" href="/coming-soon">Preview this book ↗</Link>
+            <Link className="text-link" href="/coming-soon">Explore the free edition ↗</Link>
           </div>
         </article>
         {books.map((book) => (
