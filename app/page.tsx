@@ -1,12 +1,23 @@
 import Link from "next/link";
+import ThreeDBookScene from "@/components/ThreeDBookScene";
 
 const links = [{href:"/books",label:"Explore books"},{href:"/library",label:"My library"},{href:"/login",label:"Sign in"},{href:"/help",label:"Help"}];
 
 export default function Home() {
   return <main className="site-shell">
     <nav className="nav"><Link className="wordmark" href="/">BOOKVERSE<span>®</span></Link><div className="nav-links">{links.map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}<Link className="cart-link" href="/cart">Bag ↗</Link></div></nav>
-    <section className="hero"><div className="eyebrow"><span className="eyebrow-line"/> THE DIGITAL BOOKSTORE FOR CURIOUS MINDS</div><h1>Ideas worth<br/><em>getting lost in.</em></h1><p className="hero-copy">A considered collection of digital books for curious minds, independent thinkers, and people building what comes next.</p><div className="hero-actions"><Link className="button button-gold" href="/books">Discover the collection <span>↗</span></Link><Link className="text-link" href="/books">Browse all books</Link></div><div className="hero-foot"><span>READ. LEARN. BECOME.</span><span>INDEPENDENT IDEAS · DIGITAL EDITIONS</span></div></section>
+    <section className="hero hero-3d">
+      <div className="hero-content">
+        <div className="eyebrow"><span className="eyebrow-line"/> THE DIGITAL BOOKSTORE FOR CURIOUS MINDS</div>
+        <h1>Ideas worth<br/><em>getting lost in.</em></h1>
+        <p className="hero-copy">A considered collection of digital books for curious minds, independent thinkers, and people building what comes next.</p>
+        <div className="hero-actions"><Link className="button button-gold" href="/books">Discover the collection <span>↗</span></Link><Link className="text-link" href="/books">Browse all books</Link></div>
+      </div>
+      <ThreeDBookScene />
+      <div className="hero-foot"><span>READ. LEARN. BECOME.</span><span>INDEPENDENT IDEAS · DIGITAL EDITIONS</span></div>
+    </section>
     <section className="intro"><div><p className="eyebrow">A WORLD OF KNOWLEDGE</p><h2>Good ideas have<br/><em>a place here.</em></h2></div><div className="intro-copy"><p>BOOKVERSE brings useful ideas and compelling perspectives together in one thoughtful digital space. Explore the catalogue and find your next read.</p><Link className="text-link" href="/books">Explore the bookstore ↗</Link></div></section>
+    <section className="experience-strip"><div><span className="eyebrow">A NEW DIMENSION OF READING</span><h2>Not just a bookstore.<br/><em>A world to explore.</em></h2></div><p>Discover thoughtfully selected digital editions in an immersive space built around the joy of ideas.</p><Link className="button button-outline" href="/books">Enter the bookstore ↗</Link></section>
     <footer className="footer"><Link className="wordmark" href="/">BOOKVERSE<span>®</span></Link><span>© {new Date().getFullYear()} BOOKVERSE. ALL RIGHTS RESERVED.</span><span><Link href="/help">HELP & FAQ</Link> · DIGITAL BOOKS, BIG IDEAS.</span></footer>
   </main>;
 }
