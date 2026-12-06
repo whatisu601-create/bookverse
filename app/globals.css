@@ -343,3 +343,15 @@
 .library-shelf-empty{position:absolute;z-index:3;left:12%;right:12%;top:34%;text-align:center;padding:24px;border:1px solid rgba(213,183,121,.18);background:rgba(12,15,14,.72);backdrop-filter:blur(8px)}
 .library-shelf-empty .eyebrow{font-size:9px;letter-spacing:.17em;color:var(--gold)}
 .library-shelf-empty .muted{font-size:12px;line-height:1.7}
+
+
+/* Graceful visual fallback when WebGL is unavailable or the graphics context is lost */
+.book-model-frame{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:250px;isolation:isolate}
+.book-model-frame>.catalog-book-canvas,.book-model-frame>.product-book-canvas,.book-model-frame>.library-book-model{z-index:2}
+.book-model-fallback{position:absolute;z-index:1;left:50%;top:50%;width:min(48%,190px);height:min(76%,260px);min-height:150px;aspect-ratio:3/4;transform:translate(-50%,-50%) perspective(800px) rotateY(-13deg) rotateX(2deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px 12px;border:1px solid rgba(226,198,143,.42);background:linear-gradient(145deg,#4c402b,#171a17 72%);box-shadow:14px 20px 28px rgba(0,0,0,.48),inset 5px 0 0 rgba(225,197,143,.12),inset 0 0 0 5px rgba(225,197,143,.035);text-align:center;overflow:hidden}
+.book-model-fallback:before{content:"";position:absolute;inset:12px;border:1px solid rgba(225,197,143,.18);pointer-events:none}
+.book-model-fallback-mark{font:500 clamp(24px,4vw,38px) 'Playfair Display',Georgia,serif;color:#e4ca96}
+.book-model-fallback-title{font:500 clamp(10px,1.4vw,14px)/1.35 'Playfair Display',Georgia,serif;color:#f0e6d1;max-width:100%;overflow-wrap:anywhere}
+.book-model-fallback-note{font-size:7px;letter-spacing:.16em;color:#c5ae7c}
+.book-model-frame.is-webgl-ready .book-model-fallback{display:none}
+@media(max-width:700px){.book-model-frame{min-height:220px}.book-model-fallback{width:min(54%,160px);height:min(70%,210px)}}
