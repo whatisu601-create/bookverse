@@ -78,11 +78,11 @@ export default async function BooksPage({ searchParams }: { searchParams: Promis
           <article className="catalog-card" key={book.id}>
             <BookCover title={book.title} image={book.cover_image_url} />
             <div className="catalog-details">
-              <p className="eyebrow">DIGITAL EDITION</p>
+              <p className="eyebrow">{book.price === 0 ? "FREE DIGITAL EDITION" : "DIGITAL EDITION"}</p>
               <h2>{book.title}</h2>
               {book.subtitle && <p className="muted">{book.subtitle}</p>}
               <p className="muted">By {book.author ?? "BOOKVERSE"}</p>
-              <Link className="text-link" href={`/book/${book.slug}`}>View book ↗</Link>
+              <Link className="text-link" href={`/book/${book.slug}`}>{book.price === 0 ? "Explore free edition ↗" : "View book ↗"}</Link>
             </div>
           </article>
         ))}
