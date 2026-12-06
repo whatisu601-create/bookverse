@@ -8,10 +8,14 @@ export default function ThreeDBookScene() {
     const y = (event.clientY - rect.top) / rect.height - 0.5;
     event.currentTarget.style.setProperty("--tilt-x", `${x * 13}deg`);
     event.currentTarget.style.setProperty("--tilt-y", `${-y * 10}deg`);
+    event.currentTarget.style.setProperty("--tilt-left", `${-x * 5.85}deg`);
+    event.currentTarget.style.setProperty("--tilt-right", `${-x * 4.55}deg`);
   }
   function resetScene(event: React.PointerEvent<HTMLDivElement>) {
     event.currentTarget.style.setProperty("--tilt-x", "0deg");
     event.currentTarget.style.setProperty("--tilt-y", "0deg");
+    event.currentTarget.style.setProperty("--tilt-left", "0deg");
+    event.currentTarget.style.setProperty("--tilt-right", "0deg");
   }
 
   return (
