@@ -231,3 +231,25 @@
 .member-access-card>.button{margin-top:20px}
 .member-page-footnote{margin:28px 0 70px;font-size:11px;color:var(--muted)}
 .member-page-footnote a{color:var(--gold);text-underline-offset:4px}
+
+
+/* Account-aware customer library and paid purchase history */
+.library-account-panel{position:relative;margin:56px 0 90px;padding:clamp(24px,5vw,48px);border:1px solid var(--line);background:linear-gradient(145deg,rgba(34,35,29,.82),rgba(12,15,14,.94));box-shadow:0 24px 80px rgba(0,0,0,.24)}
+.library-account-panel h2{font-family:var(--serif,Georgia,serif);font-size:clamp(30px,5vw,48px);font-weight:400;margin:12px 0}
+.library-account-panel>.muted{font-size:13px;line-height:1.8}
+.library-account-panel>.button{margin-top:20px}
+.library-account-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.library-account-heading .text-link{font-size:11px;color:var(--gold);text-underline-offset:4px}
+.library-no-purchases{max-width:570px;padding:38px 0 12px}
+.library-no-purchases h3{font-family:var(--serif,Georgia,serif);font-weight:400;font-size:clamp(24px,4vw,34px);margin:18px 0 8px}
+.library-no-purchases .muted{font-size:13px;line-height:1.8}
+.library-no-purchases .button{margin-top:18px}
+.library-order{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.library-order-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:9px;letter-spacing:.12em}
+.library-order-items{display:grid;gap:10px;margin-top:14px}
+.library-purchased-book{display:flex;align-items:center;gap:14px;padding:14px;background:rgba(255,255,255,.025);border:1px solid rgba(213,183,121,.12)}
+.library-purchased-mark{display:grid;place-items:center;width:42px;height:54px;background:linear-gradient(145deg,#75603c,#27251d);color:#e8d4a5;font-family:var(--serif,Georgia,serif);font-size:20px;box-shadow:4px 5px 9px rgba(0,0,0,.3)}
+.library-purchased-book>div{display:grid;gap:5px;flex:1;min-width:0}
+.library-purchased-book strong{font-family:var(--serif,Georgia,serif);font-weight:400;font-size:17px}
+.library-purchased-book small{font-size:10px;color:var(--muted)}
+.library-paid-label{font-size:8px;letter-spacing:.16em;color:#c5d1a5}
