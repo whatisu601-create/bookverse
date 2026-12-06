@@ -1,0 +1,89 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+type Props = { title: string; coverUrl?: string | null; className?: string };
+
+const vsSource = `
+attribute vec3 aPosition;
+attribute vec3 aNormal;
+attribute vec2 aUv;
+attribute float aFront;
+uniform vec2 uRotation;
+varying vec2 vUv;
+varying vec3 vNormal;
+varying float vFront;
+void main(){
+  float cx=cos(uRotation.y), sx=sin(uRotation.y);
+  float cy=cos(uRotation.x), sy=sin(uRotation.x);
+  vec3 p=vec3(aPosition.x*cy+aPosition.z*sy,aPosition.y,-aPosition.x*sy+aPosition.z*cy);
+  p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx);
+  float perspective=2.65/(2.65-p.z);
+  gl_Position=vec4(p.x*perspective*1.38,p.y*perspective*1.38,p.z*0.18,1.0);
+  vUv=aUv;
+  vNormal=vec3(aNormal.x*cy+aNormal.z*sy,aNormal.y,-aNormal.x*sy+aNormal.z*cy);
+  vFront=aFront;
+}`;
+const fsSource = `
+precision mediump float;
+uniform sampler2D uCover;
+uniform float uHasCover;
+varying vec2 vUv;
+varying vec3 vNormal;
+varying float vFront;
+void main(){
+  vec3 light=normalize(vec3(-0.45,0.65,1.0));
+  float shade=0.48+0.52*max(dot(normalize(vNormal),light),0.0);
+  vec3 base=vec3(0.38,0.29,0.16);
+  if(vFront>0.5){
+    vec3 cover=uHasCover>0.5?texture2D(uCover,vUv).rgb:vec3(0.48,0.38,0.22);
+    base=cover;
+  }
+  gl_FragColor=vec4(base*shade,1.0);
+}`;
+
+function geometry(){
+  const p:number[]=[],n:number[]=[],uv:number[]=[],front:number[]=[];
+  const faces=[
+    {normal:[0,0,1],front:1,verts:[[-.72,-1,.12],[.72,-1,.12],[.72,1,.12],[-.72,1,.12]]},
+    {normal:[0,0,-1],front:0,verts:[[.72,-1,-.12],[-.72,-1,-.12],[-.72,1,-.12],[.72,1,-.12]]},
+    {normal:[1,0,0],front:0,verts:[[.72,-1,.12],[.72,-1,-.12],[.72,1,-.12],[.72,1,.12]]},
+    {normal:[-1,0,0],front:0,verts:[[-.72,-1,-.12],[-.72,-1,.12],[-.72,1,.12],[-.72,1,-.12]]},
+    {normal:[0,1,0],front:0,verts:[[-.72,1,.12],[.72,1,.12],[.72,1,-.12],[-.72,1,-.12]]},
+    {normal:[0,-1,0],front:0,verts:[[-.72,-1,-.12],[.72,-1,-.12],[.72,-1,.12],[-.72,-1,.12]]}
+  ];
+  for(const f of faces){
+    const order=[0,1,2,0,2,3],coords=[[0,1],[1,1],[1,0],[0,0]];
+    for(const i of order){p.push(...f.verts[i]);n.push(...f.normal);uv.push(...coords[i]);front.push(f.front);}
+  }
+  return {p:new Float32Array(p),n:new Float32Array(n),uv:new Float32Array(uv),front:new Float32Array(front)};
+}
+
+export default function BookModel3D({title,coverUrl,className=""}:Props){
+  const canvasRef=useRef<HTMLCanvasElement>(null);
+  const pointer=useRef({x:-0.22,y:0.12});
+  useEffect(()=>{
+    const canvas=canvasRef.current;if(!canvas)return;
+    const gl=canvas.getContext("webgl",{alpha:true,antialias:true,powerPreference:"high-performance"});if(!gl)return;
+    const compile=(type:number,src:string)=>{const s=gl.createShader(type);if(!s)return null;gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null;};
+    const vs=compile(gl.VERTEX_SHADER,vsSource),fs=compile(gl.FRAGMENT_SHADER,fsSource);if(!vs||!fs)return;
+    const program=gl.createProgram();if(!program)return;gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;gl.useProgram(program);
+    const g=geometry();
+    const bind=(name:string,data:Float32Array,size:number)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,0,0);};
+    bind("aPosition",g.p,3);bind("aNormal",g.n,3);bind("aUv",g.uv,2);bind("aFront",g.front,1);
+    const rotation=gl.getUniformLocation(program,"uRotation"),hasCover=gl.getUniformLocation(program,"uHasCover"),sampler=gl.getUniformLocation(program,"uCover");
+    const texture=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([105,83,48,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.uniform1i(sampler,0);
+    let has=0,alive=true;
+    if(coverUrl){const img=new Image();img.crossOrigin="anonymous";img.onload=()=>{if(!alive)return;gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);has=1;};img.src=coverUrl;}
+    gl.enable(gl.DEPTH_TEST);gl.uniform1i(sampler,0);
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const resize=()=>{const rect=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.6);canvas.width=Math.max(1,Math.floor(rect.width*d));canvas.height=Math.max(1,Math.floor(rect.height*d));gl.viewport(0,0,canvas.width,canvas.height);};
+    const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
+    const move=(e:PointerEvent)=>{if(e.pointerType==="touch")return;const r=canvas.getBoundingClientRect();pointer.current={x:((e.clientX-r.left)/r.width-.5)*.75,y:((e.clientY-r.top)/r.height-.5)*-.5};};
+    const leave=()=>{pointer.current={x:-.22,y:.12};};
+    canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerleave",leave);
+    let raf=0;const draw=(ms:number)=>{gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const drift=reduced?0:Math.sin(ms*.0006)*.035;gl.uniform2f(rotation,pointer.current.x+drift,pointer.current.y);gl.uniform1f(hasCover,has);gl.drawArrays(gl.TRIANGLES,0,36);raf=requestAnimationFrame(draw);};raf=requestAnimationFrame(draw);
+    return()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect();canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerleave",leave);gl.deleteTexture(texture);gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
+  },[coverUrl]);
+  return <canvas ref={canvasRef} className={className} role="img" aria-label={`Interactive real-time 3D book model: ${title}`}/>;
+}
