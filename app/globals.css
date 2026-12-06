@@ -169,3 +169,12 @@
 .world-content{z-index:1}
 @media(max-width:700px){.bookverse-world-webgl{opacity:.3}}
 @media(prefers-reduced-motion:reduce){.bookverse-world-webgl{opacity:.24}}
+
+
+/* Catalogue and product cards now use individual textured WebGL book geometry */
+.catalog-book-canvas{position:relative;z-index:2;width:min(76%,220px);height:270px;display:block;filter:drop-shadow(14px 22px 17px rgba(0,0,0,.48));cursor:grab}
+.catalog-book-canvas:active{cursor:grabbing}
+.product-book-canvas{position:relative;z-index:2;width:min(78%,440px);height:480px;display:block;filter:drop-shadow(20px 28px 22px rgba(0,0,0,.5));cursor:grab}
+.product-book-canvas:active{cursor:grabbing}
+@media(max-width:700px){.catalog-book-canvas{height:235px}.product-book-canvas{height:400px;width:92%}}
+@media(prefers-reduced-motion:reduce){.catalog-book-canvas,.product-book-canvas{animation:none}}
