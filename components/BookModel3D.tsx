@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Props = { title: string; coverUrl?: string | null; className?: string };
 
@@ -61,6 +61,7 @@ function geometry(){
 
 export default function BookModel3D({title,coverUrl,className=""}:Props){
   const canvasRef=useRef<HTMLCanvasElement>(null);
+  const [webglReady,setWebglReady]=useState(false);
   const pointer=useRef({x:-.22,y:.12});
   useEffect(()=>{
     const canvas=canvasRef.current;if(!canvas)return;
@@ -96,7 +97,7 @@ export default function BookModel3D({title,coverUrl,className=""}:Props){
     const visibility=()=>{visible=!document.hidden;if(!visible){cancelAnimationFrame(raf);raf=0;}else{render(performance.now());start();}};
     canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerdown",down);canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);canvas.addEventListener("pointerleave",leave);document.addEventListener("visibilitychange",visibility);
     render(performance.now());start();
-    return()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect();canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerdown",down);canvas.removeEventListener("pointerup",up);canvas.removeEventListener("pointercancel",up);canvas.removeEventListener("pointerleave",leave);document.removeEventListener("visibilitychange",visibility);gl.deleteTexture(texture);buffers.forEach(b=>gl.deleteBuffer(b));gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
+    return()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect();canvas.removeEventListener("webglcontextlost",contextLost);canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerdown",down);canvas.removeEventListener("pointerup",up);canvas.removeEventListener("pointercancel",up);canvas.removeEventListener("pointerleave",leave);document.removeEventListener("visibilitychange",visibility);gl.deleteTexture(texture);buffers.forEach(b=>gl.deleteBuffer(b));gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
   },[coverUrl]);
-  return <canvas ref={canvasRef} className={className} role="img" aria-label={`Interactive real-time 3D book model: ${title}`} />;
+  return <div className={`book-model-frame ${webglReady?"is-webgl-ready":""}`}><canvas ref={canvasRef} className={className} role="img" aria-label={`Interactive real-time 3D book model: ${title}`} /><div className="book-model-fallback" aria-hidden="true"><span className="book-model-fallback-mark">B.</span><span className="book-model-fallback-title">{title}</span><span className="book-model-fallback-note">EDITION PREVIEW</span></div></div>;
 }
