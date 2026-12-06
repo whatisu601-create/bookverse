@@ -4,12 +4,7 @@ import { getCategories, getPublishedBooks } from "../../lib/catalog";
 
 export const revalidate = 60;
 
-const comingSoonBook = {
-  title: "The One-Person Business",
-  subtitle: "Build, Launch, and Grow a Profitable Business from Scratch",
-  author: "BOOKVERSE Editorial Team",
-  cover: "https://vviusaelmkvoelqnckcp.supabase.co/storage/v1/object/public/book-covers./One-Person%20Business_%20Build%20and%20Grow.png",
-};
+
 
 function BookCover({ title, image }: { title: string; image?: string | null }) {
   return <div className="catalog-book-stage">
@@ -64,21 +59,11 @@ export default async function BooksPage({ searchParams }: { searchParams: Promis
       </section>
 
       <div className="catalog-grid">
-        <article className="catalog-card">
-          <BookCover title={comingSoonBook.title} image={comingSoonBook.cover} />
-          <div className="catalog-details">
-            <p className="eyebrow">BOOKVERSE ORIGINALS · FREE EDITION IN PREPARATION</p>
-            <h2>{comingSoonBook.title}</h2>
-            <p className="muted">{comingSoonBook.subtitle}</p>
-            <p className="muted">By {comingSoonBook.author}</p>
-            <Link className="text-link" href="/coming-soon">Explore the free edition ↗</Link>
-          </div>
-        </article>
         {books.map((book) => (
           <article className="catalog-card" key={book.id}>
             <BookCover title={book.title} image={book.cover_image_url} />
             <div className="catalog-details">
-              <p className="eyebrow">{book.price === 0 ? "FREE DIGITAL EDITION" : "DIGITAL EDITION"}</p>
+              <p className="eyebrow">{Number(book.price) === 0 ? "FREE DIGITAL EDITION" : "DIGITAL EDITION"}</p>
               <h2>{book.title}</h2>
               {book.subtitle && <p className="muted">{book.subtitle}</p>}
               <p className="muted">By {book.author ?? "BOOKVERSE"}</p>
