@@ -1,4 +1,5 @@
-import BookVerseWorld from "@/components/BookVerseWorld";\nimport type { Metadata } from "next";
+import BookVerseWorld from "@/components/BookVerseWorld";
+import type { Metadata } from "next";
 import "./globals.css";
 
 const siteUrl = "https://bookverse-actmen.vercel.app";
