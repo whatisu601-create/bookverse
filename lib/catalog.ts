@@ -18,12 +18,35 @@ export type Book = {
 
 const bookFields = "id,title,slug,subtitle,author,description,price,cover_image_url";
 
-export async function getPublishedBooks(): Promise<Book[]> {
+export async function getPublishedBooks(options: { query?: string; category?: string } = {}): Promise<Book[]> {
   if (!supabase) return [];
-  const { data, error } = await supabase.from("books")
+  const query = options.query?.trim();
+  let request = supabase.from("books")
     .select(bookFields)
     .eq("status", "published")
     .order("created_at", { ascending: false });
+
+  if (query) {
+    const safe = query.replace(/[,%()]/g, " ").trim();
+    if (safe) request = request.or(`title.ilike.%${safe}%,author.ilike.%${safe}%,subtitle.ilike.%${safe}%,description.ilike.%${safe}%`);
+  }
+
+  if (options.category) {
+    const { data: category } = await supabase.from("categories")
+      .select("id").eq("slug", options.category).maybeSingle();
+    if (!category) return [];
+    const { data: links, error: linkError } = await supabase.from("book_categories")
+      .select("book_id").eq("category_id", category.id);
+    if (linkError) {
+      console.error("BOOKVERSE category:", linkError.message);
+      return [];
+    }
+    const ids = (links ?? []).map((link) => link.book_id);
+    if (!ids.length) return [];
+    request = request.in("id", ids);
+  }
+
+  const { data, error } = await request;
   if (error) {
     console.error("BOOKVERSE catalogue:", error.message);
     return [];
