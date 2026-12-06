@@ -208,3 +208,26 @@
 .catalog-result-note{font-size:11px;color:var(--muted);margin:18px 0}
 .catalog-result-note a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:560px){.catalog-search-row{flex-direction:column}.catalog-search-row .button{justify-content:center}.catalog-categories{gap:7px}}
+
+
+/* BOOKVERSE member access */
+.member-page{max-width:1120px;margin-inline:auto}
+.member-page-heading{padding:72px 0 34px;max-width:720px}
+.member-page-heading h1{font-family:var(--serif,Georgia,serif);font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-.045em;margin:18px 0}
+.member-page-heading h1 em{color:var(--gold);font-weight:400}
+.member-page-heading>.muted{max-width:480px;line-height:1.8}
+.member-access-card{max-width:560px;padding:clamp(24px,5vw,44px);border:1px solid var(--line);background:linear-gradient(145deg,rgba(35,36,29,.78),rgba(13,16,15,.94));box-shadow:0 30px 90px rgba(0,0,0,.25)}
+.member-access-card h2{font-family:var(--serif,Georgia,serif);font-size:clamp(25px,4vw,36px);font-weight:400;margin:16px 0 10px}
+.member-access-card>.muted{font-size:13px;line-height:1.8}
+.member-access-form{display:grid;gap:12px;margin:26px 0 18px}
+.member-access-form label{font-size:9px;letter-spacing:.18em;color:var(--gold)}
+.member-access-form input{width:100%;padding:15px 16px;background:#0d100f;border:1px solid #494438;color:var(--text);font:inherit;font-size:14px;outline:none}
+.member-access-form input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(213,183,121,.12)}
+.member-access-form button{width:100%;justify-content:center;border:0;cursor:pointer}
+.member-access-form button:disabled,.member-access-card button:disabled{opacity:.55;cursor:wait}
+.member-access-note{font-size:11px;line-height:1.75;color:var(--muted);margin-top:22px}
+.member-access-message{font-size:12px;line-height:1.7;color:#c9d9b0;margin-top:16px}
+.member-access-error{font-size:12px;line-height:1.7;color:#e4a49b;margin-top:16px}
+.member-access-card>.button{margin-top:20px}
+.member-page-footnote{margin:28px 0 70px;font-size:11px;color:var(--muted)}
+.member-page-footnote a{color:var(--gold);text-underline-offset:4px}
