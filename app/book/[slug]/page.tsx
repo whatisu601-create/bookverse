@@ -14,7 +14,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const book = await getPublishedBook(slug);
   if (!book) notFound();
-  const previewImages = (book.preview_image_urls ?? []).filter(Boolean);
+  const previewImages = (book.preview_image_urls ?? []).filter(Boolean);\n  const publicFreeEdition = book.slug === "the-one-person-business" && book.price === 0;
 
   return (
     <main className="page product-page">
@@ -33,12 +33,12 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
           <p className="muted">By {book.author ?? "BOOKVERSE"}</p>
           <div className="product-divider" />
           <p className="muted product-description">{book.description ?? "Discover this digital edition from BOOKVERSE."}</p>
-          <p className="notice">{book.price === 0 ? "FREE EDITION · Download access will appear here after the release and distribution permissions are approved." : "Purchases are not enabled yet. This book is displayed for catalogue preview only."}</p>
+          <p className="notice">{publicFreeEdition ? "FREE PUBLIC EDITION · Read online or download the PDF below." : book.price === 0 ? "FREE EDITION · Release access is being prepared." : "Purchases are not enabled yet. This book is displayed for catalogue preview only."}</p>\n          {publicFreeEdition && <a className="button button-gold" href="#read-edition">Read this book ↘</a>}
           <Link className="button button-outline" href="/books">Back to the collection ↗</Link>
         </div>
       </section>
 
-      <section className="edition-details-section">
+      {publicFreeEdition && <section className="public-reader-section" id="read-edition"><div className="edition-section-heading"><p className="eyebrow">THE BOOK · FREE ACCESS</p><h2>Read it here.</h2><p className="muted">The complete PDF opens in your browser. You can also save a copy for offline reading.</p><a className="button button-gold" href="/api/ebooks/the-one-person-business?download=1">Download free PDF ↓</a></div><div className="public-reader-frame"><iframe title={`Read ${book.title}`} src="/api/ebooks/the-one-person-business" loading="lazy" /></div></section>}\n\n      <section className="edition-details-section">
         <div className="edition-section-heading"><p className="eyebrow">THE EDITION</p><h2>Details that matter.</h2><p className="muted">Edition information supplied for this title.</p></div>
         <div className="edition-details-grid">
           <Detail label="FORMAT" value={book.format?.toUpperCase() ?? null}/>
