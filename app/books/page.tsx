@@ -18,8 +18,21 @@ function BookCover({ title, image }: { title: string; image?: string | null }) {
   </div>;
 }
 
-export default async function BooksPage() {
-  const books = await getPublishedBooks();
+const categories = [
+  { name: "All books", slug: "" },
+  { name: "Business", slug: "business" },
+  { name: "Personal Growth", slug: "personal-growth" },
+  { name: "Technology", slug: "technology" },
+  { name: "Design", slug: "design" },
+  { name: "Science", slug: "science" },
+  { name: "Fiction", slug: "fiction" },
+];
+
+export default async function BooksPage({ searchParams }: { searchParams: Promise<{ q?: string; category?: string }> }) {
+  const params = await searchParams;
+  const query = params.q?.trim() ?? "";
+  const category = params.category ?? "";
+  const books = await getPublishedBooks({ query, category: category || undefined });
 
   return (
     <main className="page catalog-page">
