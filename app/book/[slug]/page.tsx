@@ -1,3 +1,4 @@
+import BookModel3D from "../../../components/BookModel3D";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPublishedBook } from "../../../lib/catalog";
@@ -14,13 +15,9 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
       <Link className="back-link" href="/books">← BACK TO BOOKS</Link>
       <section className="product-showcase">
         <div className="product-book-stage">
-          <div className="product-book">
-            <div className="product-book-pages" />
-            <div className="product-book-spine" />
-            {book.cover_image_url ? <div className="product-book-cover" role="img" aria-label={`${book.title} cover`} style={{ backgroundImage: `url("${book.cover_image_url}")` }} /> : <div className="product-book-cover product-book-cover-placeholder"><span>BOOKVERSE EDITION</span><strong>{book.title}</strong><small>AN IDEA WORTH KEEPING</small></div>}
-          </div>
+          <BookModel3D title={book.title} coverUrl={book.cover_image_url} className="product-book-canvas" />
           <div className="product-book-shadow" />
-          <div className="product-stage-label">BOOKVERSE / DIGITAL EDITION</div>
+          <div className="product-stage-label">BOOKVERSE / REAL-TIME 3D EDITION</div>
         </div>
         <div className="product-copy">
           <p className="eyebrow">BOOKVERSE EDITION · DIGITAL BOOK</p>
