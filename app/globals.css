@@ -178,3 +178,17 @@
 .product-book-canvas:active{cursor:grabbing}
 @media(max-width:700px){.catalog-book-canvas{height:235px}.product-book-canvas{height:400px;width:92%}}
 @media(prefers-reduced-motion:reduce){.catalog-book-canvas,.product-book-canvas{animation:none}}
+
+
+/* Immersive reading room: six separately rendered, pointer-reactive WebGL books */
+.library-room-immersive{min-height:490px;perspective:1400px;isolation:isolate}
+.library-room-backwall{position:absolute;inset:8% 9% 25%;border:1px solid rgba(213,183,121,.14);background:linear-gradient(145deg,rgba(63,53,37,.28),rgba(12,15,14,.15));transform:rotateX(-3deg) translateZ(-45px);box-shadow:inset 0 0 90px rgba(0,0,0,.35),0 0 50px rgba(0,0,0,.15)}
+.library-shelf-3d{position:absolute;z-index:3;left:8%;right:8%;top:14%;height:68%;display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,1.5vw,20px);transform:rotateY(-5deg) rotateX(2deg);transform-style:preserve-3d}
+.library-model-slot{position:relative;flex:1;max-width:150px;height:100%;display:flex;align-items:flex-end;justify-content:center;transform-style:preserve-3d;transition:transform .45s ease}
+.library-model-slot:hover{transform:translateY(-13px) translateZ(24px)}
+.library-book-model{width:100%;height:78%;min-width:0;display:block;filter:drop-shadow(9px 17px 12px rgba(0,0,0,.55));cursor:grab}
+.library-model-title{position:absolute;bottom:-24px;left:0;right:0;text-align:center;color:#b8aa8b;font-size:8px;letter-spacing:.08em;opacity:.78}
+.library-shelf-plank{position:absolute;z-index:2;left:6%;right:6%;height:20px;bottom:18%;background:linear-gradient(180deg,#94774e,#4a3824 50%,#211b13);transform:perspective(500px) rotateX(18deg);box-shadow:0 20px 30px rgba(0,0,0,.55),0 1px 0 rgba(235,205,149,.25) inset}
+.library-room-immersive .library-room-caption{z-index:4}
+@media(max-width:700px){.library-room-immersive{min-height:390px}.library-shelf-3d{left:3%;right:3%;top:16%;height:64%;gap:0}.library-book-model{height:68%}.library-model-title{font-size:6px;bottom:-18px}.library-shelf-plank{bottom:19%;left:3%;right:3%}.library-room-immersive .library-room-caption{left:10px;right:10px;font-size:6px}}
+@media(prefers-reduced-motion:reduce){.library-model-slot{transition:none}.library-model-slot:hover{transform:none}}
