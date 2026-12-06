@@ -308,3 +308,21 @@
 .audit-check-ok{color:#c7d5a5}.audit-check-missing{color:#d2b98a}
 .admin-audit-footnote{font-size:11px;color:var(--muted);margin:14px 0 0}
 @media(max-width:560px){.admin-audit-book{padding:15px}.admin-audit-title h3{font-size:17px}.admin-audit-progress{align-items:flex-start;flex-direction:column;gap:8px}.admin-audit-progress>div{width:100%;flex:auto}}
+
+
+/* Book edition specifications and visual preview gallery */
+.product-stage-hint{position:absolute;z-index:3;bottom:22px;left:0;right:0;text-align:center;color:rgba(224,207,171,.48);font-size:8px;letter-spacing:.18em;pointer-events:none}
+.edition-details-section,.edition-preview-section{max-width:1080px;margin:clamp(54px,8vw,100px) auto;padding:0 clamp(0px,2vw,18px)}
+.edition-section-heading{max-width:580px;margin-bottom:26px}
+.edition-section-heading h2{font:500 clamp(30px,4vw,48px)/1.1 'Playfair Display',Georgia,serif;margin:12px 0}
+.edition-section-heading>.muted{font-size:12px;line-height:1.7}
+.edition-details-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.edition-detail{min-height:100px;padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.005))}
+.edition-detail span{font-size:8px;letter-spacing:.17em;color:var(--gold)}
+.edition-detail strong{font:400 16px 'Playfair Display',Georgia,serif;color:#e3ddce;overflow-wrap:anywhere}
+.edition-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.edition-preview-grid figure{margin:0;padding:12px;border:1px solid var(--line);background:rgba(255,255,255,.018)}
+.edition-preview-grid img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#171816}
+.edition-preview-grid figcaption{font-size:8px;letter-spacing:.16em;color:var(--muted);padding-top:12px}
+@media(max-width:700px){.edition-details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.edition-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.edition-detail{min-height:88px;padding:15px}}
+@media(max-width:420px){.edition-preview-grid{grid-template-columns:1fr}.edition-preview-grid figure{max-width:280px}}
