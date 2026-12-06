@@ -125,3 +125,25 @@
 .book-scene .scene-book-right{transform:translate(140px,55px) rotateY(calc(-34deg + var(--tilt-right))) rotateZ(13deg) translateZ(-75px)}
 @media(max-width:520px){.book-scene .scene-book-left{transform:translate(-105px,42px) rotateY(25deg) rotateZ(-15deg) translateZ(-45px)}.book-scene .scene-book-right{transform:translate(112px,48px) rotateY(-34deg) rotateZ(13deg) translateZ(-75px)}}
 @media(prefers-reduced-motion:reduce){.book-scene .scene-book-main,.book-scene .scene-book-left,.book-scene .scene-book-right{transition:none!important}}
+
+
+/* BOOKVERSE immersive environment shared by every route */
+.world-shell{position:relative;isolation:isolate;min-height:100vh;perspective:1400px;overflow:clip}
+.world-atmosphere{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 12%,rgba(177,139,73,.12),transparent 38%),radial-gradient(ellipse at 82% 72%,rgba(91,101,77,.09),transparent 34%),linear-gradient(180deg,#0b0c0e 0%,#10110f 58%,#090a0b 100%)}
+.world-orbit{position:absolute;left:50%;top:42%;width:min(88vw,1100px);height:min(88vw,1100px);border:1px solid rgba(213,183,121,.10);border-radius:50%;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(74deg) rotateZ(-18deg);box-shadow:0 0 80px rgba(213,183,121,.035),inset 0 0 70px rgba(213,183,121,.025);animation:world-drift 32s ease-in-out infinite alternate}
+.world-orbit-two{width:min(66vw,820px);height:min(66vw,820px);border-color:rgba(214,218,194,.075);transform:translate(-50%,-50%) rotateX(70deg) rotateZ(36deg);animation-duration:42s;animation-direction:alternate-reverse}
+.world-light{position:absolute;width:34vw;height:34vw;min-width:260px;min-height:260px;border-radius:50%;filter:blur(85px);opacity:.12}
+.world-light-one{left:-12vw;top:22%;background:#b38a4c}
+.world-light-two{right:-14vw;bottom:8%;background:#64704e;opacity:.1}
+.world-floor{position:absolute;left:-30%;right:-30%;height:38vh;bottom:-25vh;background:linear-gradient(180deg,transparent,rgba(213,183,121,.035));transform:rotateX(72deg);transform-origin:top center;border-top:1px solid rgba(213,183,121,.09);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+.world-content{position:relative;z-index:1;transform-style:preserve-3d;min-height:100vh}
+.page,.site-shell{position:relative;transform-style:preserve-3d}
+.page{animation:world-enter .7s cubic-bezier(.2,.7,.2,1) both}
+.page h1,.page h2{ text-shadow:0 8px 34px rgba(0,0,0,.38)}
+.book-panel,.book-card,.experience-strip,.feature-card{transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .45s,box-shadow .45s}
+.book-panel{box-shadow:0 24px 70px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.025)}
+.book-panel:hover{transform:translateY(-4px) rotateX(1deg);border-color:rgba(213,183,121,.3);box-shadow:0 34px 85px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.04)}
+@keyframes world-drift{from{margin-top:-1.5%;rotate:0deg}to{margin-top:1.5%;rotate:2deg}}
+@keyframes world-enter{from{opacity:0;transform:translateY(12px) translateZ(-24px)}to{opacity:1;transform:translateY(0) translateZ(0)}}
+@media(max-width:700px){.world-orbit{width:125vw;height:125vw;top:35%}.world-orbit-two{width:95vw;height:95vw}.world-light{filter:blur(60px)}}
+@media(prefers-reduced-motion:reduce){.world-orbit,.page{animation:none!important}.book-panel,.book-card,.experience-strip,.feature-card{transition:none!important}}
