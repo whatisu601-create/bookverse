@@ -10,6 +10,7 @@ uniform vec3 uScale;
 uniform vec3 uOffset;
 uniform vec2 uTurn;
 uniform float uSpin;
+uniform vec3 uTint;
 varying vec3 vColor;
 varying float vLight;
 void main() {
@@ -23,7 +24,7 @@ void main() {
   gl_Position = vec4(p.x * 0.66 / depth, p.y * 0.66 / depth, (p.z - 2.0) * 0.12, 1.0);
   vec3 n = vec3(normal.x * cy + normal.z * sy, normal.y, -normal.x * sy + normal.z * cy);
   vLight = 0.48 + 0.52 * max(dot(normalize(n), normalize(vec3(-0.4, 0.8, 1.0))), 0.0);
-  vColor = color;
+  vColor = color * uTint;
 }`;
 
 const fragmentShader = `
@@ -86,7 +87,7 @@ export default function ThreeDBookScene() {
       scale:gl.getUniformLocation(program,"uScale"),
       offset:gl.getUniformLocation(program,"uOffset"),
       turn:gl.getUniformLocation(program,"uTurn"),
-      spin:gl.getUniformLocation(program,"uSpin")
+      spin:gl.getUniformLocation(program,"uSpin"),\n      tint:gl.getUniformLocation(program,"uTint")
     };
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
     const books = [
