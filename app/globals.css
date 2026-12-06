@@ -115,3 +115,13 @@
 @media(max-width:800px){.product-showcase,.preview-layout-3d{grid-template-columns:1fr;gap:15px}.product-book-stage,.preview-book-stage{min-height:470px}.product-book,.preview-book-3d{width:220px;height:312px}.product-copy h1{font-size:54px}.product-afterword{display:block}.library-hero{align-items:flex-start}.library-window{width:125px;height:105px;flex-shrink:0}.library-empty{padding:28px;align-items:flex-start}.library-empty-mark{font-size:70px}}
 @media(max-width:520px){.library-room{min-height:280px}.library-shelf{gap:5px;width:95%;padding:0 8px 10px;height:140px}.shelf-book{width:43px;height:110px}.shelf-book-2,.shelf-book-5{height:120px}.shelf-book-3{height:100px}.shelf-book-4{height:115px}.shelf-book-6{height:105px}.shelf-book span{font-size:9px}.library-room-caption{font-size:6px;left:12px;right:12px}.library-empty{padding:22px}.library-empty-mark{display:none}.product-book-stage,.preview-book-stage{min-height:410px}}
 @media(prefers-reduced-motion:reduce){.product-book,.preview-book-3d{animation:none!important}}
+
+
+/* Pointer-reactive depth for the hero book sculpture */
+.book-scene{--tilt-x:0deg;--tilt-y:0deg}
+.scene-book-main{transition:filter .35s ease}
+.book-scene .scene-book-main{transform:rotateY(calc(-22deg + var(--tilt-x))) rotateX(calc(5deg + var(--tilt-y))) rotateZ(-4deg) translateZ(40px)}
+.book-scene .scene-book-left{transform:translate(-128px,48px) rotateY(calc(25deg + var(--tilt-x) * -.45)) rotateZ(-15deg) translateZ(-45px)}
+.book-scene .scene-book-right{transform:translate(140px,55px) rotateY(calc(-34deg + var(--tilt-x) * -.35)) rotateZ(13deg) translateZ(-75px)}
+@media(max-width:520px){.book-scene .scene-book-left{transform:translate(-105px,42px) rotateY(25deg) rotateZ(-15deg) translateZ(-45px)}.book-scene .scene-book-right{transform:translate(112px,48px) rotateY(-34deg) rotateZ(13deg) translateZ(-75px)}}
+@media(prefers-reduced-motion:reduce){.book-scene .scene-book-main,.book-scene .scene-book-left,.book-scene .scene-book-right{transition:none!important}}
