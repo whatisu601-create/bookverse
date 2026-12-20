@@ -14,11 +14,11 @@ export default async function LibraryPage() {
       <div><p className="eyebrow">YOUR PRIVATE READING ROOM</p><h1>Your library.</h1><p className="muted">A quiet space for the ideas you keep close.</p></div>
       <div className="library-window" aria-hidden="true"><span/><span/><span/></div>
     </section>
-    <section className="library-room library-room-immersive" aria-label="Interactive real-time 3D bookshelf">
+    <section className="library-room library-room-immersive" aria-label="Interactive real-time 3D bookshelf with up to six featured editions">
       <div className="library-room-glow"/>
       <div className="library-room-backwall" aria-hidden="true"/>
       {books.length > 0 ? <div className="library-shelf-3d">
-        {books.map((book, index) => <Link className={`library-model-slot library-model-slot-${index + 1}`} key={book.id} href={`/book/${book.slug}`} aria-label={`Explore ${book.title}`}>
+        {books.slice(0, 6).map((book, index) => <Link className={`library-model-slot library-model-slot-${index + 1}`} key={book.id} href={`/book/${book.slug}`} aria-label={`Explore ${book.title}`}>
           <BookModel3D title={book.title} coverUrl={book.cover_image_url} className="library-book-model"/>
           <span className="library-model-title">{book.title}</span>
         </Link>)}
