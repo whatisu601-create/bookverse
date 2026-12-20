@@ -699,3 +699,43 @@
 @media(prefers-reduced-motion:reduce){
   .library-room-immersive .library-model-slot{filter:none}
 }
+
+
+/* Dimensional book sculpture shared across homepage, edition and reading-room sections */
+.bv-dimensional-mark{
+  --bv-tilt-x:0deg;--bv-tilt-y:0deg;
+  position:relative;isolation:isolate;width:min(100%,360px);height:270px;
+  flex:0 1 360px;perspective:1100px;transform-style:preserve-3d;
+  display:grid;place-items:center;overflow:visible;touch-action:pan-y;
+}
+.bv-mark-aura{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(ellipse,rgba(112,232,220,.18),rgba(167,139,250,.08) 42%,transparent 72%);filter:blur(20px);transform:translateZ(-80px)}
+.bv-mark-orbit{position:absolute;width:76%;height:38%;border:1px solid rgba(213,183,121,.27);border-radius:50%;transform:rotateX(68deg) rotateZ(-18deg) translateZ(-16px);box-shadow:0 0 24px rgba(112,232,220,.06)}
+.bv-mark-orbit-two{width:92%;height:52%;border-color:rgba(112,232,220,.17);transform:rotateX(68deg) rotateZ(24deg) translateZ(-38px)}
+.bv-mark-book{position:absolute;width:112px;height:158px;transform-style:preserve-3d;transition:transform .28s cubic-bezier(.2,.7,.2,1);border:1px solid rgba(231,205,153,.52);border-radius:3px 7px 7px 3px;background:linear-gradient(145deg,#7a6847,#252b25 72%);box-shadow:12px 18px 25px rgba(0,0,0,.32),inset 6px 0 0 rgba(255,255,255,.07),inset 0 0 0 5px rgba(231,205,153,.045)}
+.bv-mark-book::before{content:"";position:absolute;left:-9px;top:4px;width:9px;height:148px;transform:rotateY(-90deg);transform-origin:right;background:repeating-linear-gradient(180deg,#e7dcc5 0 2px,#c8bda7 3px 4px)}
+.bv-mark-book::after{content:"";position:absolute;inset:12px;border:1px solid rgba(231,205,153,.32);pointer-events:none}
+.bv-mark-book span{position:absolute;left:18px;right:18px;top:30px;height:2px;background:#d9bd82;box-shadow:0 66px 0 rgba(217,189,130,.7)}
+.bv-mark-book i{position:absolute;left:28px;right:28px;top:73px;height:12px;border-top:1px solid rgba(231,205,153,.7);border-bottom:1px solid rgba(231,205,153,.35)}
+.bv-mark-book b{position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(255,255,255,.08));border-right:1px solid rgba(231,205,153,.22)}
+.bv-mark-book-back{background:linear-gradient(145deg,#59634b,#202820 78%)}
+.bv-mark-book-middle{background:linear-gradient(145deg,#9a7849,#373024 78%)}
+.bv-mark-book-front{background:linear-gradient(145deg,#4e6661,#172321 78%)}
+.bv-mark-floor{position:absolute;bottom:24px;width:76%;height:22px;border-radius:50%;background:rgba(0,0,0,.46);filter:blur(13px);transform:rotateX(72deg) translateZ(-55px)}
+.intro-dimensional,.experience-dimensional,.product-afterword-dimensional{display:flex;align-items:center;justify-content:space-between;gap:clamp(22px,5vw,72px);transform-style:preserve-3d;perspective:1200px}
+.intro-dimensional>.bv-dimensional-mark{order:2}
+.experience-dimensional>.bv-dimensional-mark{order:0;max-width:300px;height:220px}
+.product-afterword-dimensional{position:relative;min-height:260px;overflow:hidden}
+.product-afterword-dimensional>.bv-dimensional-mark{position:absolute;right:2%;top:50%;transform:translateY(-50%);opacity:.8;pointer-events:auto}
+.product-afterword-dimensional>span,.product-afterword-dimensional>p{position:relative;z-index:2}
+.library-hero-dimensional{position:relative;isolation:isolate;overflow:visible}
+.library-hero-dimensional>.bv-dimensional-mark{position:absolute;right:24%;top:50%;width:220px;height:180px;transform:translateY(-50%) scale(.78);opacity:.82}
+.library-hero-dimensional>.library-window{position:relative;z-index:2}
+@media(max-width:760px){
+ .bv-dimensional-mark{height:210px;max-width:100%;flex-basis:100%}
+ .intro-dimensional,.experience-dimensional{flex-wrap:wrap}
+ .intro-dimensional>.bv-dimensional-mark{order:0}
+ .experience-dimensional>.bv-dimensional-mark{order:0}
+ .product-afterword-dimensional>.bv-dimensional-mark{right:-12%;opacity:.28;pointer-events:none}
+ .library-hero-dimensional>.bv-dimensional-mark{right:0;top:0;transform:translateY(-8%) scale(.58);transform-origin:top right;opacity:.28;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){.bv-mark-book{transition:none}}
