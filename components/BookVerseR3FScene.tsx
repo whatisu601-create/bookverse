@@ -11,9 +11,10 @@ type BookProps = {
   scale: number;
   color: string;
   delay: number;
+  reducedMotion: boolean;
 };
 
-function FloatingBook({ position, rotation, scale, color, delay }: BookProps) {
+function FloatingBook({ position, rotation, scale, color, delay, reducedMotion }: BookProps) {
   const group = useRef<THREE.Group>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const target = useRef({ x: 0, y: 0 });
@@ -27,7 +28,7 @@ function FloatingBook({ position, rotation, scale, color, delay }: BookProps) {
   });
 
   return (
-    <Float speed={0.75 + delay * 0.12} rotationIntensity={0.08} floatIntensity={0.18}>
+    <Float speed={reducedMotion ? 0 : 0.75 + delay * 0.12} rotationIntensity={reducedMotion ? 0 : 0.08} floatIntensity={reducedMotion ? 0 : 0.18}>
       <group
         ref={group}
         position={position}
@@ -50,7 +51,7 @@ function FloatingBook({ position, rotation, scale, color, delay }: BookProps) {
         {/* Front and back covers */}
         <mesh castShadow position={[0, 0, 0.115]}>
           <boxGeometry args={[1.55, 2.12, 0.055]} />
-          <meshStandardMaterial color={color} roughness={0.48} metalness={0.12} />
+          <meshPhysicalMaterial color={color} roughness={0.24} metalness={0.72} clearcoat={1} clearcoatRoughness={0.16} />
         </mesh>
         <mesh castShadow position={[0, 0, -0.115]}>
           <boxGeometry args={[1.55, 2.12, 0.055]} />
@@ -59,7 +60,7 @@ function FloatingBook({ position, rotation, scale, color, delay }: BookProps) {
         {/* Spine */}
         <mesh castShadow position={[-0.79, 0, 0]}>
           <boxGeometry args={[0.08, 2.12, 0.25]} />
-          <meshStandardMaterial color="#27291f" roughness={0.58} />
+          <meshPhysicalMaterial color="#171326" roughness={0.3} metalness={0.58} clearcoat={0.8} />
         </mesh>
         {/* Restrained gold cover embossing */}
         <mesh position={[0.03, 0.77, 0.146]}>
@@ -78,6 +79,11 @@ function FloatingBook({ position, rotation, scale, color, delay }: BookProps) {
           <boxGeometry args={[0.38, 0.012, 0.009]} />
           <meshStandardMaterial color="#d8bd86" metalness={0.45} roughness={0.4} />
         </mesh>
+        {/* Fine cyan inlay catches the cool scene lighting */}
+        <mesh position={[0.03, 0.62, 0.149]}>
+          <boxGeometry args={[0.72, 0.009, 0.008]} />
+          <meshStandardMaterial color="#74d9ff" emissive="#167ba8" emissiveIntensity={0.22} metalness={0.65} roughness={0.28} />
+        </mesh>
       </group>
     </Float>
   );
@@ -88,7 +94,11 @@ function BookSculpture() {
   const reducedMotion = useRef(false);
 
   useEffect(() => {
-    reducedMotion.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => { reducedMotion.current = media.matches; };
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
   }, []);
 
   useFrame((state, delta) => {
@@ -103,9 +113,9 @@ function BookSculpture() {
 
   return (
     <group ref={group}>
-      <FloatingBook position={[-1.25, -0.02, -0.18]} rotation={[0.08, -0.28, -0.12]} scale={0.78} color="#59634b" delay={0.2} />
-      <FloatingBook position={[0.02, 0.18, 0.22]} rotation={[-0.04, 0.2, 0.035]} scale={0.92} color="#a78a59" delay={1.1} />
-      <FloatingBook position={[1.28, -0.08, -0.12]} rotation={[0.06, 0.42, 0.12]} scale={0.74} color="#343d35" delay={2.1} />
+      <FloatingBook position={[-1.25, -0.02, -0.18]} rotation={[0.08, -0.28, -0.12]} scale={0.78} color="#29204f" delay={0.2} reducedMotion={reducedMotion.current} />
+      <FloatingBook position={[0.02, 0.18, 0.22]} rotation={[-0.04, 0.2, 0.035]} scale={0.92} color="#263d66" delay={1.1} reducedMotion={reducedMotion.current} />
+      <FloatingBook position={[1.28, -0.08, -0.12]} rotation={[0.06, 0.42, 0.12]} scale={0.74} color="#172b3a" delay={2.1} reducedMotion={reducedMotion.current} />
     </group>
   );
 }
@@ -124,8 +134,9 @@ export default function BookVerseR3FScene() {
       >
         <ambientLight intensity={1.15} />
         <directionalLight position={[-3, 5, 5]} intensity={2.3} castShadow />
-        <pointLight position={[3, 1, 2]} intensity={1.1} color="#d9bd82" />
-        <pointLight position={[-3, -1, -2]} intensity={0.65} color="#879b9a" />
+        <pointLight position={[3, 1, 2]} intensity={1.35} color="#9b79ff" />
+        <pointLight position={[-3, -1, -2]} intensity={1.05} color="#4bd8ff" />
+        <pointLight position={[0, 3, 1]} intensity={0.7} color="#d8c5ff" />
         <BookSculpture />
         <ContactShadows position={[0, -1.75, -0.8]} opacity={0.28} scale={5.5} blur={2.8} far={3.5} />
       </Canvas>
