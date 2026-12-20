@@ -1,5 +1,6 @@
 import BookModel3D from "../../../components/BookModel3D";
 import Link from "next/link";
+import BookVerseMotion from "@/components/BookVerseMotion";
 import { notFound } from "next/navigation";
 import { getPublishedBook } from "../../../lib/catalog";
 
@@ -20,7 +21,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
   return (
     <main className="page product-page">
       <Link className="back-link" href="/books">← BACK TO BOOKS</Link>
-      <section className="product-showcase">
+      <section className="product-showcase" data-bookverse-reveal>
         <div className="product-book-stage">
           <BookModel3D title={book.title} coverUrl={book.cover_image_url} className="product-book-canvas" />
           <div className="product-book-shadow" />
@@ -42,7 +43,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
 
       {publicFreeEdition && <section className="public-reader-section" id="read-edition"><div className="edition-section-heading"><p className="eyebrow">THE BOOK · FREE ACCESS</p><h2>Read it here.</h2><p className="muted">The complete PDF opens in your browser. You can also save a copy for offline reading.</p><a className="button button-gold" href="/api/ebooks/the-one-person-business?download=1">Download free PDF ↓</a></div><div className="public-reader-frame"><iframe title={`Read ${book.title}`} src="/api/ebooks/the-one-person-business" loading="lazy" /></div></section>}
 
-      <section className="edition-details-section">
+      <section className="edition-details-section" data-bookverse-reveal>
         <div className="edition-section-heading"><p className="eyebrow">THE EDITION</p><h2>Details that matter.</h2><p className="muted">Edition information supplied for this title.</p></div>
         <div className="edition-details-grid">
           <Detail label="FORMAT" value={book.format?.toUpperCase() ?? null}/>
@@ -54,7 +55,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
         </div>
       </section>
 
-      {previewImages.length>0&&<section className="edition-preview-section"><div className="edition-section-heading"><p className="eyebrow">A CLOSER LOOK</p><h2>Inside the edition.</h2></div><div className="edition-preview-grid">{previewImages.map((src,index)=><figure key={src}><img src={src} alt={`Preview page ${index+1} from ${book.title}`} loading="lazy"/><figcaption>PREVIEW / {String(index+1).padStart(2,"0")}</figcaption></figure>)}</div></section>}
+      {previewImages.length>0&&<section className="edition-preview-section" data-bookverse-reveal><div className="edition-section-heading"><p className="eyebrow">A CLOSER LOOK</p><h2>Inside the edition.</h2></div><div className="edition-preview-grid">{previewImages.map((src,index)=><figure key={src}><img src={src} alt={`Preview page ${index+1} from ${book.title}`} loading="lazy"/><figcaption>PREVIEW / {String(index+1).padStart(2,"0")}</figcaption></figure>)}</div></section>}
       <section className="product-afterword"><span className="eyebrow">A BOOKVERSE READING EXPERIENCE</span><p>Good ideas deserve a beautiful place to be discovered.</p></section>
     </main>
   );
