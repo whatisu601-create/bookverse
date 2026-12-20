@@ -1,6 +1,7 @@
 import BookModel3D from "../../../components/BookModel3D";
 import Link from "next/link";
 import BookVerseMotion from "@/components/BookVerseMotion";
+import BookVerseDimensionalMark from "@/components/BookVerseDimensionalMark";
 import { notFound } from "next/navigation";
 import { getPublishedBook } from "../../../lib/catalog";
 
@@ -56,7 +57,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
       </section>
 
       {previewImages.length>0&&<section className="edition-preview-section" data-bookverse-reveal><div className="edition-section-heading"><p className="eyebrow">A CLOSER LOOK</p><h2>Inside the edition.</h2></div><div className="edition-preview-grid">{previewImages.map((src,index)=><figure key={src}><img src={src} alt={`Preview page ${index+1} from ${book.title}`} loading="lazy"/><figcaption>PREVIEW / {String(index+1).padStart(2,"0")}</figcaption></figure>)}</div></section>}
-      <section className="product-afterword"><span className="eyebrow">A BOOKVERSE READING EXPERIENCE</span><p>Good ideas deserve a beautiful place to be discovered.</p></section>
+      <section className="product-afterword product-afterword-dimensional"><BookVerseDimensionalMark variant="orbit" /><span className="eyebrow">A BOOKVERSE READING EXPERIENCE</span><p>Good ideas deserve a beautiful place to be discovered.</p></section>
     </main>
   );
 }
