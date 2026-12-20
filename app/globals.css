@@ -425,3 +425,136 @@
 /* Keep the product-stage metadata clear of the book artwork on small screens */
 .product-book-stage .product-stage-label{top:18px;bottom:auto;z-index:4;}
 .product-book-stage .product-stage-hint{bottom:5px;z-index:4;}
+
+
+/* BOOKVERSE immersive visual layer: glass, spectral light, liquid and scroll depth */
+:root{
+  --bv-cyan:#70e8dc;
+  --bv-violet:#a78bfa;
+  --bv-rose:#f1a1c7;
+  --bv-glass:rgba(229,241,239,.055);
+}
+.nav{
+  position:relative;z-index:20;
+  background:linear-gradient(115deg,rgba(235,245,240,.065),rgba(255,255,255,.012));
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
+  backdrop-filter:blur(18px) saturate(145%);
+  border-bottom-color:rgba(213,183,121,.2);
+  box-shadow:0 12px 38px rgba(0,0,0,.12);
+}
+.nav::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(112,232,220,.42),rgba(213,183,121,.55),transparent);
+  pointer-events:none;
+}
+.hero-3d{position:relative;isolation:isolate;overflow:hidden;perspective:1200px}
+.hero-3d::before{
+  content:"";position:absolute;z-index:-1;inset:5% -12% 4% 34%;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 55% 42%,rgba(112,232,220,.15),transparent 34%),
+    radial-gradient(ellipse at 76% 60%,rgba(167,139,250,.13),transparent 32%),
+    radial-gradient(ellipse at 35% 72%,rgba(213,183,121,.12),transparent 38%);
+  filter:blur(20px);animation:bv-aura-drift 16s ease-in-out infinite alternate;
+}
+.hero-3d::after{
+  content:"";position:absolute;z-index:0;right:3%;top:15%;width:min(48vw,590px);height:min(46vw,520px);
+  pointer-events:none;border-radius:48% 52% 62% 38% / 42% 43% 57% 58%;
+  background:linear-gradient(135deg,rgba(112,232,220,.08),rgba(167,139,250,.035) 48%,rgba(213,183,121,.07));
+  border:1px solid rgba(180,220,215,.13);
+  box-shadow:inset 0 0 55px rgba(112,232,220,.055),0 0 70px rgba(112,232,220,.06);
+  filter:blur(.2px);transform:rotate(-14deg);
+  animation:bv-liquid-morph 17s ease-in-out infinite alternate;
+}
+.hero-content{position:relative;z-index:4}
+.book-scene-webgl{
+  position:relative;z-index:2;
+  filter:drop-shadow(0 26px 55px rgba(0,0,0,.32));
+  transform-style:preserve-3d;
+  animation:bv-scene-float 8s ease-in-out infinite;
+}
+.book-scene-webgl::before{
+  content:"";position:absolute;z-index:1;inset:12% 9% 17%;
+  border:1px solid rgba(112,232,220,.18);border-radius:28px;
+  background:linear-gradient(135deg,rgba(226,246,244,.085),rgba(255,255,255,.012) 55%,rgba(167,139,250,.045));
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 35px rgba(112,232,220,.075),0 22px 65px rgba(0,0,0,.22);
+  pointer-events:none;
+}
+.book-scene-webgl::after{
+  content:"";position:absolute;z-index:3;inset:0;pointer-events:none;opacity:.68;
+  background:
+    radial-gradient(circle at 14% 24%,rgba(112,232,220,.95) 0 1px,transparent 2px),
+    radial-gradient(circle at 81% 18%,rgba(213,183,121,.9) 0 1.5px,transparent 3px),
+    radial-gradient(circle at 87% 73%,rgba(167,139,250,.9) 0 1px,transparent 2.5px),
+    radial-gradient(circle at 20% 79%,rgba(241,161,199,.85) 0 1px,transparent 2.5px),
+    radial-gradient(circle at 67% 10%,rgba(112,232,220,.8) 0 1px,transparent 2px),
+    radial-gradient(circle at 37% 87%,rgba(213,183,121,.8) 0 1px,transparent 2px);
+  animation:bv-particle-drift 9s ease-in-out infinite alternate;
+}
+.bookverse-webgl-canvas{position:relative;z-index:2;filter:drop-shadow(0 0 12px rgba(112,232,220,.13)) drop-shadow(0 0 24px rgba(167,139,250,.1))}
+.scene-halo{
+  background:radial-gradient(ellipse,rgba(112,232,220,.16),rgba(167,139,250,.07) 42%,transparent 72%);
+  filter:blur(22px);
+}
+.webgl-book-label{
+  position:absolute;z-index:5;padding:9px 13px;border:1px solid rgba(112,232,220,.2);
+  background:rgba(12,19,19,.42);color:rgba(196,231,224,.78);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 0 18px rgba(112,232,220,.09),inset 0 1px rgba(255,255,255,.08);
+  border-radius:2px;
+}
+.scene-caption{
+  position:relative;z-index:5;padding:10px 14px;border:1px solid rgba(213,183,121,.2);
+  background:rgba(13,17,16,.52);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.catalog-card,.book-panel,.admin-panel,.member-access-card,.library-account-panel{
+  background:linear-gradient(145deg,rgba(229,241,239,.065),rgba(255,255,255,.014) 55%,rgba(112,232,220,.025));
+  border-color:rgba(213,183,121,.2);
+  box-shadow:0 22px 65px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+.catalog-card{position:relative;transform:translateZ(0);transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.catalog-card:hover{
+  transform:translateY(-8px) perspective(900px) rotateX(1.2deg);
+  border-color:rgba(112,232,220,.42);
+  box-shadow:0 28px 70px rgba(0,0,0,.35),0 0 25px rgba(112,232,220,.08),inset 0 1px 0 rgba(255,255,255,.1);
+}
+.catalog-card::before{
+  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:linear-gradient(118deg,transparent 18%,rgba(255,255,255,.045) 40%,transparent 62%);
+  opacity:0;transition:opacity .35s;
+}
+.catalog-card:hover::before{opacity:1}
+.button-gold{box-shadow:0 0 22px rgba(213,183,121,.16),0 8px 26px rgba(0,0,0,.18);transition:box-shadow .25s,transform .25s}
+.button-gold:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(213,183,121,.27),0 12px 32px rgba(0,0,0,.24)}
+.button-outline,.cart-link{border-color:rgba(112,232,220,.3);box-shadow:0 0 18px rgba(112,232,220,.045)}
+.catalog-category{background:rgba(231,244,241,.025);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.catalog-category:hover,.catalog-category.active{border-color:rgba(112,232,220,.55);color:#a8f5e9;box-shadow:0 0 18px rgba(112,232,220,.1),inset 0 0 16px rgba(112,232,220,.045)}
+.intro,.experience-strip{position:relative;isolation:isolate}
+.intro::before,.experience-strip::before{
+  content:"";position:absolute;z-index:-1;inset:12% -5%;
+  background:radial-gradient(ellipse at 80% 50%,rgba(167,139,250,.075),transparent 48%),radial-gradient(ellipse at 15% 70%,rgba(112,232,220,.06),transparent 40%);
+  filter:blur(18px);pointer-events:none;
+}
+@keyframes bv-aura-drift{from{transform:translate3d(-2%,1%,0) scale(.94)}to{transform:translate3d(2%,-2%,0) scale(1.06)}}
+@keyframes bv-liquid-morph{
+  0%{border-radius:48% 52% 62% 38% / 42% 43% 57% 58%;transform:rotate(-14deg) translate3d(0,0,0) scale(.96)}
+  50%{border-radius:63% 37% 43% 57% / 55% 62% 38% 45%;transform:rotate(8deg) translate3d(-1.5%,2%,0) scale(1.04)}
+  100%{border-radius:39% 61% 57% 43% / 38% 48% 52% 62%;transform:rotate(-4deg) translate3d(1%, -1%,0) scale(1)}
+}
+@keyframes bv-scene-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes bv-particle-drift{from{transform:translate3d(-5px,7px,0);opacity:.38}to{transform:translate3d(8px,-9px,0);opacity:.85}}
+@media(max-width:760px){
+  .hero-3d::after{right:-14%;top:23%;width:78vw;height:76vw;opacity:.65}
+  .book-scene-webgl::before{inset:14% 3% 19%}
+  .webgl-book-label{font-size:7px;padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-3d::before,.hero-3d::after,.book-scene-webgl,.book-scene-webgl::after{animation:none!important}
+  .catalog-card,.button-gold{transition:none}
+  .catalog-card:hover,.button-gold:hover{transform:none}
+}
+@supports(animation-timeline:scroll()){
+  .hero-3d .book-scene-webgl{animation:bv-scene-float 8s ease-in-out infinite,bv-scroll-depth linear both;animation-timeline:auto,scroll(root);animation-range:normal,0% 55%}
+  @keyframes bv-scroll-depth{from{transform:translate3d(0,0,0) rotateY(0)}to{transform:translate3d(0,72px,0) rotateY(-5deg)}}
+}
