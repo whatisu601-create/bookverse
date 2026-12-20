@@ -420,3 +420,8 @@
 @media(prefers-reduced-motion:reduce){
   .library-model-slot:hover .library-model-title{color:#e8d5ad}
 }
+
+
+/* Keep the product-stage metadata clear of the book artwork on small screens */
+.product-book-stage .product-stage-label{top:18px;bottom:auto;z-index:4;}
+.product-book-stage .product-stage-hint{bottom:5px;z-index:4;}
