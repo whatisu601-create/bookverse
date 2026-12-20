@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BookVerseMotion from "@/components/BookVerseMotion";
 import BookModel3D from "../../components/BookModel3D";
 import CustomerLibrary from "../../components/CustomerLibrary";
 import { getPublishedBooks } from "../../lib/catalog";
@@ -8,13 +9,13 @@ export const revalidate = 60;
 export default async function LibraryPage() {
   const books = await getPublishedBooks();
 
-  return <main className="page library-page">
+  return <main className="page library-page">\n    <BookVerseMotion />
     <Link className="back-link" href="/">← BOOKVERSE</Link>
-    <section className="library-hero">
+    <section className="library-hero" data-bookverse-reveal>
       <div><p className="eyebrow">YOUR PRIVATE READING ROOM</p><h1>Your library.</h1><p className="muted">A quiet space for the ideas you keep close.</p></div>
       <div className="library-window" aria-hidden="true"><span/><span/><span/></div>
     </section>
-    <section className="library-room library-room-immersive" aria-label="Interactive real-time 3D bookshelf with up to six featured editions">
+    <section className="library-room library-room-immersive" data-bookverse-reveal aria-label="Interactive real-time 3D bookshelf with up to six featured editions">
       <div className="library-room-glow"/>
       <div className="library-room-backwall" aria-hidden="true"/>
       {books.length > 0 ? <div className="library-shelf-3d">
