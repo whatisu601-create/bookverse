@@ -34,12 +34,21 @@ varying float vFront;
 void main(){
   vec3 light=normalize(vec3(-0.45,0.65,1.0));
   float shade=0.48+0.52*max(dot(normalize(vNormal),light),0.0);
-  vec3 base=vec3(0.38,0.29,0.16);
+  vec3 normal=normalize(vNormal);
+  vec3 base=vec3(0.12,0.10,0.07);
   if(vFront>0.5){
     vec3 cover=uHasCover>0.5?texture2D(uCover,vUv).rgb:vec3(0.48,0.38,0.22);
     base=cover;
+  } else if(normal.x>0.8 || normal.y>0.8 || normal.y< -0.8){
+    float grain=step(0.86,fract(vUv.y*42.0));
+    base=mix(vec3(0.79,0.72,0.57),vec3(0.93,0.87,0.73),grain*0.42);
+  } else if(normal.x< -0.8){
+    base=vec3(0.18,0.14,0.09);
+  } else {
+    base=vec3(0.23,0.18,0.11);
   }
-  gl_FragColor=vec4(base*shade,1.0);
+  float rim=pow(1.0-max(dot(normal,light),0.0),3.0)*0.12;
+  gl_FragColor=vec4(base*shade+vec3(0.10,0.075,0.035)*rim,1.0);
 }`;
 
 function geometry(){
