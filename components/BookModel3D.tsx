@@ -90,16 +90,16 @@ export default function BookModel3D({title,coverUrl,className=""}:Props){
     const texture=gl.createTexture();if(!texture)return;
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([105,83,48,255]));
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(sampler,0);
-    let has=0,alive=true,raf=0,visible=!document.hidden,dragging=false;
+    let has=0,alive=true,raf=0,visible=!document.hidden,inView=true,dragging=false;
     let lastPointerId:number|null=null;
     if(coverUrl){const img=new Image();img.crossOrigin="anonymous";img.onload=()=>{if(!alive)return;try{gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);has=1;setWebglReady(true);render(performance.now());}catch{setWebglReady(false);}};img.onerror=()=>{if(alive)setWebglReady(false);};img.src=coverUrl;}
     gl.enable(gl.DEPTH_TEST);
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const resize=()=>{const rect=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.max(1,Math.floor(rect.width*d));canvas.height=Math.max(1,Math.floor(rect.height*d));gl.viewport(0,0,canvas.width,canvas.height);render(performance.now());};
-    const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
-    function render(ms:number){if(!alive||!visible)return;context.clearColor(0,0,0,0);context.clear(context.COLOR_BUFFER_BIT|context.DEPTH_BUFFER_BIT);const drift=reduced?0:Math.sin(ms*.0006)*.035;context.uniform2f(rotation,pointer.current.x+drift,pointer.current.y);context.uniform1f(hasCover,has);context.drawArrays(context.TRIANGLES,0,36);}
+    const observer=new ResizeObserver(resize);observer.observe(canvas);const intersection=new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;if(!inView){cancelAnimationFrame(raf);raf=0;}else{render(performance.now());start();}},{rootMargin:"120px"});intersection.observe(canvas);resize();
+    function render(ms:number){if(!alive||!visible||!inView)return;context.clearColor(0,0,0,0);context.clear(context.COLOR_BUFFER_BIT|context.DEPTH_BUFFER_BIT);const drift=reduced?0:Math.sin(ms*.0006)*.035;context.uniform2f(rotation,pointer.current.x+drift,pointer.current.y);context.uniform1f(hasCover,has);context.drawArrays(context.TRIANGLES,0,36);}
     const tick=(ms:number)=>{render(ms);if(alive&&visible&&!reduced)raf=requestAnimationFrame(tick);};
-    const start=()=>{if(!alive||!visible||reduced||raf)return;raf=requestAnimationFrame(tick);};
+    const start=()=>{if(!alive||!visible||!inView||reduced||raf)return;raf=requestAnimationFrame(tick);};
     const move=(e:PointerEvent)=>{if(e.pointerType!=="mouse"&&!dragging)return;const r=canvas.getBoundingClientRect();pointer.current={x:((e.clientX-r.left)/r.width-.5)*.75,y:((e.clientY-r.top)/r.height-.5)*-.5};if(reduced)render(performance.now());};
     const down=(e:PointerEvent)=>{if(e.pointerType==="mouse")return;dragging=true;lastPointerId=e.pointerId;canvas.setPointerCapture(e.pointerId);move(e);};
     const up=(e:PointerEvent)=>{if(lastPointerId!==e.pointerId)return;dragging=false;lastPointerId=null;pointer.current={x:-.22,y:.12};if(reduced)render(performance.now());};
@@ -109,7 +109,7 @@ export default function BookModel3D({title,coverUrl,className=""}:Props){
     canvas.addEventListener("webglcontextlost",contextLost);
     canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerdown",down);canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);canvas.addEventListener("pointerleave",leave);document.addEventListener("visibilitychange",visibility);
     render(performance.now());start();
-    return()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect();canvas.removeEventListener("webglcontextlost",contextLost);canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerdown",down);canvas.removeEventListener("pointerup",up);canvas.removeEventListener("pointercancel",up);canvas.removeEventListener("pointerleave",leave);document.removeEventListener("visibilitychange",visibility);gl.deleteTexture(texture);buffers.forEach(b=>gl.deleteBuffer(b));gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
+    return()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect();intersection.disconnect();canvas.removeEventListener("webglcontextlost",contextLost);canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerdown",down);canvas.removeEventListener("pointerup",up);canvas.removeEventListener("pointercancel",up);canvas.removeEventListener("pointerleave",leave);document.removeEventListener("visibilitychange",visibility);gl.deleteTexture(texture);buffers.forEach(b=>gl.deleteBuffer(b));gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
   },[coverUrl]);
   return <div className={`book-model-frame ${webglReady?"is-webgl-ready":""}`}><canvas ref={canvasRef} className={className} role="img" aria-label={`Interactive real-time 3D book model: ${title}`} /><div className="book-model-fallback" aria-hidden="true">{coverUrl&&<img className="book-model-fallback-image" src={coverUrl} alt="" decoding="async" onLoad={(event)=>event.currentTarget.classList.add("is-loaded")} onError={(event)=>{event.currentTarget.style.display="none";}} /> }<span className="book-model-fallback-mark">B.</span><span className="book-model-fallback-title">{title}</span><span className="book-model-fallback-note">EDITION PREVIEW</span></div></div>;
 }
