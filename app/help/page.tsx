@@ -7,11 +7,11 @@ const faqs = [
   },
   {
     question: "Is The One-Person Business available?",
-    answer: "The book has a preview page in the catalogue. Its planned price is $2.99 USD, but it is not yet available to purchase or download.",
+    answer: "The One-Person Business is currently presented as a free digital edition with an online reading experience and a download option. No payment is required.",
   },
   {
     question: "When will downloads be available?",
-    answer: "Downloads will be enabled only after secure sign-in, verified payment records, and private file access have been tested.",
+    answer: "The free edition currently has a reading and download option. Paid downloads and customer-library delivery will wait until secure sign-in, payment verification, and private file access have been tested.",
   },
   {
     question: "Which file formats will be supported?",
@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     question: "How can I get help with an order?",
-    answer: "Orders and customer support are not active yet. Please do not send payment details or sensitive personal information through this preview site.",
+    answer: "Paid orders and customer support are not active yet. Please do not send payment details or sensitive personal information through this preview site.",
   },
 ];
 
