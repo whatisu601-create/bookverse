@@ -108,7 +108,7 @@ export default function ThreeDBookScene() {
       { at:[0.02,0.18,0.22], size:[0.78,1.16,0.15], turn:0.22, spin:-0.04, tint:[1.22,1.05,0.78] },
       { at:[1.06,-0.08,-0.12], size:[0.70,0.98,0.13], turn:0.48, spin:0.08, tint:[0.78,0.88,1.2] }
     ];
-    let frame = 0, raf = 0;
+    let raf = 0, visible = !document.hidden;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const resize = () => {
       const rect = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.7);
@@ -128,9 +128,20 @@ export default function ThreeDBookScene() {
         gl.uniform3f(uniforms.tint,book.tint[0],book.tint[1],book.tint[2]);
         gl.drawArrays(gl.TRIANGLES,0,cube.p.length/3);
       });
-      frame++; raf = window.requestAnimationFrame(render);
+      if (!reduced && visible) raf = window.requestAnimationFrame(render);
     };
-    raf = window.requestAnimationFrame(render);
+    const start = () => {
+      if (!visible) return;
+      if (reduced) render(0);
+      else if (!raf) raf = window.requestAnimationFrame(render);
+    };
+    const onVisibility = () => {
+      visible = !document.hidden;
+      if (!visible) { cancelAnimationFrame(raf); raf = 0; }
+      else start();
+    };
+    start();
+    document.addEventListener("visibilitychange", onVisibility);
     const onMove = (event:PointerEvent) => {
       if (event.pointerType === "touch") return;
       const r = canvas.getBoundingClientRect();
@@ -138,7 +149,7 @@ export default function ThreeDBookScene() {
     };
     const onLeave = () => { pointerRef.current = {x:0,y:0}; };
     canvas.addEventListener("pointermove",onMove); canvas.addEventListener("pointerleave",onLeave);
-    return () => { cancelAnimationFrame(raf); observer.disconnect(); canvas.removeEventListener("pointermove",onMove); canvas.removeEventListener("pointerleave",onLeave); gl.deleteProgram(program); gl.deleteShader(vs); gl.deleteShader(fs); };
+    return () => { cancelAnimationFrame(raf); document.removeEventListener("visibilitychange",onVisibility); observer.disconnect(); canvas.removeEventListener("pointermove",onMove); canvas.removeEventListener("pointerleave",onLeave); gl.deleteProgram(program); gl.deleteShader(vs); gl.deleteShader(fs); };
   }, []);
 
   return (
