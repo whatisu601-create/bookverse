@@ -1,4 +1,5 @@
 import BookModel3D from "../../components/BookModel3D";
+import CatalogueShelfScene from "../../components/CatalogueShelfScene";
 import Link from "next/link";
 import { getCategories, getPublishedBooks } from "../../lib/catalog";
 
@@ -36,8 +37,9 @@ export default async function BooksPage({ searchParams }: { searchParams: Promis
       <p className="eyebrow" style={{ marginTop: 42 }}>THE COLLECTION</p>
       <h1>Explore the books.</h1>
       <p className="muted">Thoughtful digital editions for curious minds.</p>
+      <CatalogueShelfScene />
 
-      <section className="catalog-tools" aria-label="Catalogue search and categories">
+      <section className="catalog-tools" data-bookverse-reveal aria-label="Catalogue search and categories">
         <form className="catalog-search-row" action="/books" method="get">
           <label className="catalog-search-label" htmlFor="catalog-query">FIND YOUR NEXT IDEA</label>
           <input id="catalog-query" type="search" name="q" defaultValue={query} placeholder="Search titles, authors and topics…" />
@@ -58,7 +60,7 @@ export default async function BooksPage({ searchParams }: { searchParams: Promis
         </p>
       </section>
 
-      <div className="catalog-grid">
+      <div className="catalog-grid" data-bookverse-reveal>
         {books.map((book) => (
           <article className="catalog-card" key={book.id}>
             <BookCover title={book.title} image={book.cover_image_url} />
