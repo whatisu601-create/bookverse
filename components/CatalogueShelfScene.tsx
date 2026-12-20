@@ -2,10 +2,10 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, ContactShadows } from "@react-three/drei";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
-function ShelfBooks() {
+function ShelfBooks({ reducedMotion }: { reducedMotion: boolean }) {
   const group = useRef<THREE.Group>(null);
   useFrame((state, delta) => {
     if (group.current) {
@@ -30,7 +30,7 @@ function ShelfBooks() {
   return (
     <group ref={group}>
       {books.map((book, index) => (
-        <Float key={book.x} speed={0.45 + index * 0.06} floatIntensity={0.07} rotationIntensity={0.025}>
+        <Float key={book.x} speed={reducedMotion ? 0 : 0.45 + index * 0.06} floatIntensity={0.07} rotationIntensity={0.025}>
           <group position={[book.x, book.h / 2 - 0.2, 0]} rotation={[0, book.tilt, 0]}>
             <mesh castShadow receiveShadow>
               <boxGeometry args={[book.w, book.h, book.d]} />
@@ -67,7 +67,7 @@ export default function CatalogueShelfScene() {
         <ambientLight intensity={1.1} />
         <directionalLight position={[-3, 5, 5]} intensity={2.2} castShadow />
         <pointLight position={[3, 2, 1]} intensity={1.3} color="#d9bd82" />
-        <ShelfBooks />
+        <ShelfBooks reducedMotion={reducedMotion} />
         <ContactShadows position={[0, -0.34, -0.4]} opacity={0.3} scale={6} blur={2.6} far={3} />
       </Canvas>
       <span className="catalogue-world-caption">THE BOOKVERSE COLLECTION / 3D SHELF</span>
