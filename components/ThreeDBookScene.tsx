@@ -126,7 +126,7 @@ export default function ThreeDBookScene() {
         gl.uniform3f(uniforms.offset,book.at[0],book.at[1]+bob,book.at[2]);
         gl.uniform1f(uniforms.spin,book.turn + (reduced ? 0 : Math.sin(t+i)*0.025));
         gl.uniform3f(uniforms.tint,book.tint[0],book.tint[1],book.tint[2]);
-        gl.drawArrays(gl.TRIANGLES,0,36);
+        gl.drawArrays(gl.TRIANGLES,0,cube.p.length/3);
       });
       frame++; raf = window.requestAnimationFrame(render);
     };
