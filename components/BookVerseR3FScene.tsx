@@ -114,8 +114,8 @@ function BookSculpture() {
   return (
     <group ref={group}>
       <FloatingBook position={[-1.25, -0.02, -0.18]} rotation={[0.08, -0.28, -0.12]} scale={0.78} color="#29204f" delay={0.2} reducedMotion={reducedMotion} />
-      <FloatingBook position={[0.02, 0.18, 0.22]} rotation={[-0.04, 0.2, 0.035]} scale={0.92} color="#263d66" delay={1.1} reducedMotion={reducedMotion.current} />
-      <FloatingBook position={[1.28, -0.08, -0.12]} rotation={[0.06, 0.42, 0.12]} scale={0.74} color="#172b3a" delay={2.1} reducedMotion={reducedMotion.current} />
+      <FloatingBook position={[0.02, 0.18, 0.22]} rotation={[-0.04, 0.2, 0.035]} scale={0.92} color="#263d66" delay={1.1} reducedMotion={reducedMotion} />
+      <FloatingBook position={[1.28, -0.08, -0.12]} rotation={[0.06, 0.42, 0.12]} scale={0.74} color="#172b3a" delay={2.1} reducedMotion={reducedMotion} />
     </group>
   );
 }
