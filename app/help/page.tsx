@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BookVerseDimensionalMark from "@/components/BookVerseDimensionalMark";
 
 const faqs = [
   {
@@ -34,9 +35,14 @@ export default function HelpPage() {
       <Link className="back-link" href="/">← BOOKVERSE</Link>
       <p className="eyebrow" style={{ marginTop: 42 }}>HELP & SUPPORT</p>
       <h1>Good to know.</h1>
+      <div className="help-editorial">
+        <div>
       <p className="muted" style={{ maxWidth: 680 }}>
         A few answers about the BOOKVERSE preview store and what is still being prepared.
       </p>
+        </div>
+        <BookVerseDimensionalMark variant="orbit"/>
+      </div>
       <div className="book-panel" style={{ marginTop: 32 }}>
         {faqs.map((item, index) => (
           <section key={item.question} style={{ padding: "20px 0", borderBottom: index === faqs.length - 1 ? 0 : "1px solid var(--line, rgba(255,255,255,.12))" }}>
