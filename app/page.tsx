@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BookVerseR3FScene from "@/components/BookVerseR3FScene";
 import BookVerseMotion from "@/components/BookVerseMotion";
+import BookVerseDimensionalMark from "@/components/BookVerseDimensionalMark";
 
 const links = [{href:"/books",label:"Explore books"},{href:"/library",label:"My library"},{href:"/login",label:"Sign in"},{href:"/help",label:"Help"}];
 
@@ -18,8 +19,8 @@ export default function Home() {
       <BookVerseR3FScene />
       <div className="hero-foot"><span>READ. LEARN. BECOME.</span><span>INDEPENDENT IDEAS · DIGITAL EDITIONS</span></div>
     </section>
-    <section className="intro" data-bookverse-reveal><div><p className="eyebrow">A WORLD OF KNOWLEDGE</p><h2>Good ideas have<br/><em>a place here.</em></h2></div><div className="intro-copy"><p>BOOKVERSE brings useful ideas and compelling perspectives together in one thoughtful digital space. Explore the catalogue and find your next read.</p><Link className="text-link" href="/books">Explore the bookstore ↗</Link></div></section>
-    <section className="experience-strip" data-bookverse-reveal><div><span className="eyebrow">A NEW DIMENSION OF READING</span><h2>Not just a bookstore.<br/><em>A world to explore.</em></h2></div><p>Discover thoughtfully selected digital editions in an immersive space built around the joy of ideas.</p><Link className="button button-outline" href="/books">Enter the bookstore ↗</Link></section>
+    <section className="intro intro-dimensional" data-bookverse-reveal><BookVerseDimensionalMark variant="orbit" /><div><p className="eyebrow">A WORLD OF KNOWLEDGE</p><h2>Good ideas have<br/><em>a place here.</em></h2></div><div className="intro-copy"><p>BOOKVERSE brings useful ideas and compelling perspectives together in one thoughtful digital space. Explore the catalogue and find your next read.</p><Link className="text-link" href="/books">Explore the bookstore ↗</Link></div></section>
+    <section className="experience-strip experience-dimensional" data-bookverse-reveal><BookVerseDimensionalMark /> <div><span className="eyebrow">A NEW DIMENSION OF READING</span><h2>Not just a bookstore.<br/><em>A world to explore.</em></h2></div><p>Discover thoughtfully selected digital editions in an immersive space built around the joy of ideas.</p><Link className="button button-outline" href="/books">Enter the bookstore ↗</Link></section>
     <footer className="footer"><Link className="wordmark" href="/">BOOKVERSE<span>®</span></Link><span>© {new Date().getFullYear()} BOOKVERSE. ALL RIGHTS RESERVED.</span><span><Link href="/help">HELP & FAQ</Link> · DIGITAL BOOKS, BIG IDEAS.</span></footer>
   </main>;
 }
