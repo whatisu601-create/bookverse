@@ -650,3 +650,14 @@
   .library-model-slot,.catalog-card{transition:none}
   .library-model-slot:hover,.library-model-slot:focus-visible{transform:none}
 }
+
+
+/* Immersive catalogue shelf */
+.catalogue-world{position:relative;height:310px;margin:38px 0 30px;overflow:hidden;isolation:isolate;border-top:1px solid rgba(213,183,121,.15);border-bottom:1px solid rgba(213,183,121,.15);background:radial-gradient(ellipse at 50% 78%,rgba(164,128,72,.13),transparent 56%),linear-gradient(180deg,rgba(22,24,23,.78),rgba(12,14,14,.42))}
+.catalogue-world canvas{position:absolute!important;inset:0;width:100%!important;height:100%!important}
+.catalogue-world-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 65%,rgba(210,179,119,.08),transparent 60%);pointer-events:none}
+.catalogue-world-caption{position:absolute;bottom:13px;left:18px;color:#8f8878;font-size:8px;letter-spacing:.2em;pointer-events:none}
+.catalogue-tools{position:relative}
+.catalog-card{backface-visibility:hidden}
+@media(max-width:700px){.catalogue-world{height:245px;margin:28px 0 22px}.catalogue-world-caption{font-size:7px;left:12px}}
+@media(prefers-reduced-motion:reduce){.catalog-card{transition:none!important}.catalog-card:hover{transform:none!important}}
