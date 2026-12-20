@@ -42,7 +42,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
         </div>
       </section>
 
-      {publicFreeEdition && <section className="public-reader-section" id="read-edition"><div className="edition-section-heading"><p className="eyebrow">THE BOOK · FREE ACCESS</p><h2>Read it here.</h2><p className="muted">The complete PDF opens in your browser. You can also save a copy for offline reading.</p><a className="button button-gold" href="/api/ebooks/the-one-person-business?download=1">Download free PDF ↓</a></div><div className="public-reader-frame"><iframe title={`Read ${book.title}`} src="/api/ebooks/the-one-person-business" loading="lazy" /></div></section>}
+      {publicFreeEdition && <section className="public-reader-section" id="read-edition"><div className="edition-section-heading"><p className="eyebrow">THE BOOK · FREE ACCESS</p><h2>Read it here.</h2><p className="muted">The complete PDF opens in your browser. You can also save a copy for offline reading.</p><a className="button button-gold" href="/api/ebooks/the-one-person-business?download=1">Download free PDF ↓</a><a className="text-link reader-open-link" href="/api/ebooks/the-one-person-business" target="_blank" rel="noopener noreferrer">Open reader in a new tab ↗</a></div><div className="public-reader-frame"><iframe title={`Read ${book.title}`} src="/api/ebooks/the-one-person-business" loading="lazy" /></div></section>}
 
       <section className="edition-details-section" data-bookverse-reveal>
         <div className="edition-section-heading"><p className="eyebrow">THE EDITION</p><h2>Details that matter.</h2><p className="muted">Edition information supplied for this title.</p></div>
