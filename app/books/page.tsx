@@ -1,6 +1,7 @@
 import BookModel3D from "../../components/BookModel3D";
 import CatalogueShelfScene from "../../components/CatalogueShelfScene";
 import Link from "next/link";
+import BookVerseMotion from "@/components/BookVerseMotion";
 import { getCategories, getPublishedBooks } from "../../lib/catalog";
 
 export const revalidate = 60;
