@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, ContactShadows } from "@react-three/drei";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 type BookProps = {
@@ -20,7 +20,7 @@ function FloatingBook({ position, rotation, scale, color, delay, reducedMotion }
   const target = useRef({ x: 0, y: 0 });
 
   useFrame((state, delta) => {
-    if (!group.current) return;
+    if (!group.current || reducedMotion) return;
     pointer.current.x = THREE.MathUtils.damp(pointer.current.x, target.current.x, 3, delta);
     pointer.current.y = THREE.MathUtils.damp(pointer.current.y, target.current.y, 3, delta);
     group.current.rotation.y = rotation[1] + pointer.current.x * 0.16 + Math.sin(state.clock.elapsedTime * 0.45 + delay) * 0.035;
@@ -91,18 +91,18 @@ function FloatingBook({ position, rotation, scale, color, delay, reducedMotion }
 
 function BookSculpture() {
   const group = useRef<THREE.Group>(null);
-  const reducedMotion = useRef(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => { reducedMotion.current = media.matches; };
+    const update = () => setReducedMotion(media.matches);
     update();
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
 
   useFrame((state, delta) => {
-    if (!group.current || reducedMotion.current) return;
+    if (!group.current || reducedMotion) return;
     group.current.rotation.y = THREE.MathUtils.damp(
       group.current.rotation.y,
       Math.sin(state.clock.elapsedTime * 0.2) * 0.035,
@@ -113,7 +113,7 @@ function BookSculpture() {
 
   return (
     <group ref={group}>
-      <FloatingBook position={[-1.25, -0.02, -0.18]} rotation={[0.08, -0.28, -0.12]} scale={0.78} color="#29204f" delay={0.2} reducedMotion={reducedMotion.current} />
+      <FloatingBook position={[-1.25, -0.02, -0.18]} rotation={[0.08, -0.28, -0.12]} scale={0.78} color="#29204f" delay={0.2} reducedMotion={reducedMotion} />
       <FloatingBook position={[0.02, 0.18, 0.22]} rotation={[-0.04, 0.2, 0.035]} scale={0.92} color="#263d66" delay={1.1} reducedMotion={reducedMotion.current} />
       <FloatingBook position={[1.28, -0.08, -0.12]} rotation={[0.06, 0.42, 0.12]} scale={0.74} color="#172b3a" delay={2.1} reducedMotion={reducedMotion.current} />
     </group>
