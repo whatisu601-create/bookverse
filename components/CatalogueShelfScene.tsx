@@ -7,15 +7,22 @@ import * as THREE from "three";
 
 function ShelfBooks({ reducedMotion }: { reducedMotion: boolean }) {
   const group = useRef<THREE.Group>(null);
+  const pointerTarget = useRef(new THREE.Vector2(0, 0));
   useFrame((state, delta) => {
-    if (group.current) {
-      group.current.rotation.y = THREE.MathUtils.damp(
-        group.current.rotation.y,
-        Math.sin(state.clock.elapsedTime * 0.18) * 0.055,
-        1.5,
-        delta
-      );
-    }
+    if (!group.current || reducedMotion) return;
+    const ambientTurn = Math.sin(state.clock.elapsedTime * 0.18) * 0.045;
+    group.current.rotation.y = THREE.MathUtils.damp(
+      group.current.rotation.y,
+      ambientTurn + pointerTarget.current.y,
+      2.2,
+      delta
+    );
+    group.current.rotation.x = THREE.MathUtils.damp(
+      group.current.rotation.x,
+      pointerTarget.current.x,
+      2.2,
+      delta
+    );
   });
 
   const books = [
@@ -28,7 +35,14 @@ function ShelfBooks({ reducedMotion }: { reducedMotion: boolean }) {
   ];
 
   return (
-    <group ref={group}>
+    <group
+      ref={group}
+      onPointerMove={(event) => {
+        if (reducedMotion) return;
+        pointerTarget.current.set(-event.pointer.y * 0.075, event.pointer.x * 0.11);
+      }}
+      onPointerLeave={() => pointerTarget.current.set(0, 0)}
+    >
       {books.map((book, index) => (
         <Float key={book.x} speed={reducedMotion ? 0 : 0.45 + index * 0.06} floatIntensity={0.07} rotationIntensity={0.025}>
           <group position={[book.x, book.h / 2 - 0.2, 0]} rotation={[0, book.tilt, 0]}>
@@ -71,7 +85,7 @@ export default function CatalogueShelfScene() {
   }, []);
 
   return (
-    <div className="catalogue-world" role="img" aria-label="A softly illuminated three-dimensional bookshelf with six floating book volumes">
+    <div className="catalogue-world" role="img" aria-label="A softly illuminated three-dimensional bookshelf with six floating book volumes; move the pointer or drag to change the viewing angle">
       <div className="catalogue-world-glow" />
       <Canvas camera={{ position: [0, 1.15, 7.2], fov: 34 }} dpr={[1, 1.35]} gl={{ alpha: true, antialias: true, powerPreference: "low-power" }} shadows>
         <ambientLight intensity={1.1} />
@@ -80,7 +94,7 @@ export default function CatalogueShelfScene() {
         <ShelfBooks reducedMotion={reducedMotion} />
         <ContactShadows position={[0, -0.34, -0.4]} opacity={0.3} scale={6} blur={2.6} far={3} />
       </Canvas>
-      <span className="catalogue-world-caption">THE BOOKVERSE COLLECTION / 3D SHELF</span>
+      <span className="catalogue-world-caption">THE BOOKVERSE COLLECTION / 3D SHELF · MOVE OR DRAG TO EXPLORE</span>
     </div>
   );
 }
