@@ -38,7 +38,7 @@ export default async function BooksPage({ searchParams }: { searchParams: Promis
       <p className="eyebrow" style={{ marginTop: 42 }}>THE COLLECTION</p>
       <h1>Explore the books.</h1>
       <p className="muted">Thoughtful digital editions for curious minds.</p>
-      <CatalogueShelfScene />
+      <CatalogueShelfScene books={books.map((book) => ({ title: book.title, slug: book.slug, coverUrl: book.cover_image_url }))} />
 
       <section className="catalog-tools" data-bookverse-reveal aria-label="Catalogue search and categories">
         <form className="catalog-search-row" action="/books" method="get">
