@@ -843,3 +843,20 @@ html{scroll-behavior:smooth;scroll-padding-top:96px}
   .site-shell:before{animation:none}
   .site-shell .experience-strip,.site-shell .button{transition:none}
 }
+
+
+/* Catalogue shelf — violet alloy and cyan edge light */
+.catalogue-world{
+  border-color:rgba(157,143,255,.2);
+  background:
+    radial-gradient(ellipse at 50% 78%,rgba(112,91,214,.16),transparent 54%),
+    radial-gradient(ellipse at 18% 36%,rgba(77,209,231,.07),transparent 42%),
+    linear-gradient(180deg,rgba(16,18,31,.88),rgba(6,9,15,.72));
+  box-shadow:inset 0 1px rgba(255,255,255,.045),0 24px 70px rgba(0,0,0,.18);
+}
+.catalogue-world-glow{
+  background:
+    radial-gradient(ellipse at 52% 65%,rgba(133,111,255,.14),transparent 58%),
+    linear-gradient(112deg,transparent 0 25%,rgba(91,216,235,.035) 43%,transparent 58%);
+}
+.catalogue-world-caption{color:#9695b8}
