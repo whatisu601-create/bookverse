@@ -65,7 +65,7 @@ create or replace function public.set_partner_books_updated_at()
 returns trigger
 language plpgsql
 set search_path = ''
-as $
+as $partner_fn$
 begin
   new.updated_at = pg_catalog.now();
   if new.status = 'published' and (tg_op = 'INSERT' or old.status is distinct from 'published') then
@@ -75,7 +75,7 @@ begin
   end if;
   return new;
 end;
-$$;
+$partner_fn$;
 
 drop trigger if exists partner_books_updated_at on public.partner_books;
 create trigger partner_books_updated_at
