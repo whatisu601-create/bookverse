@@ -912,3 +912,22 @@ html{scroll-behavior:smooth;scroll-padding-top:96px}
 @media(max-width:900px){.partner-inventory{grid-template-columns:1fr}}
 @media(max-width:560px){.partner-book-card{grid-template-columns:88px minmax(0,1fr);gap:14px;padding:15px}.partner-empty{padding:38px 22px}.partner-empty-orbit{right:0;font-size:130px}}
 @media(prefers-reduced-motion:reduce){.partner-empty-orbit{animation:none}.partner-book-card{transition:none}}
+
+
+/* Supplier connector control room */
+.supplier-connections-panel { overflow: hidden; }
+.supplier-platform-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:24px 0; }
+.supplier-platform-card { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-height:220px; padding:20px; border:1px solid rgba(164,145,255,.2); border-radius:18px; background:linear-gradient(145deg,rgba(112,83,190,.12),rgba(14,23,43,.5)); }
+.supplier-platform-mark { display:grid; place-items:center; width:34px; height:34px; border-radius:10px; color:#d9d0ff; background:rgba(128,104,255,.2); font-weight:700; }
+.supplier-platform-card h3,.supplier-import-review h3 { margin:0; }
+.supplier-platform-card p { margin:0; color:var(--muted,#a9a8bd); font-size:.88rem; line-height:1.55; }
+.supplier-platform-card small { color:var(--muted,#a9a8bd); font-size:.74rem; }
+.supplier-platform-count { color:#bdb2ff; font-size:.75rem; }
+.supplier-platform-state { margin-top:auto; padding:6px 9px; border-radius:999px; border:1px solid rgba(255,255,255,.13); color:#b9b8c9; font-size:.65rem; letter-spacing:.09em; }
+.supplier-import-review { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,.9fr); gap:24px; padding:22px; border:1px solid rgba(255,255,255,.1); border-radius:18px; background:rgba(7,10,22,.42); }
+.supplier-import-review .muted { color:var(--muted,#a9a8bd); }
+.supplier-import-list { display:flex; flex-direction:column; gap:9px; }
+.supplier-import-row { display:flex; justify-content:space-between; gap:12px; padding:11px 12px; border-radius:10px; background:rgba(255,255,255,.045); font-size:.82rem; }
+.supplier-import-row small { color:#bdb2ff; white-space:nowrap; }
+@media(max-width:900px) { .supplier-platform-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .supplier-platform-grid,.supplier-import-review { grid-template-columns:1fr; } .supplier-platform-card { min-height:180px; } }
