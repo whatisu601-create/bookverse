@@ -33,6 +33,8 @@ export async function getPublishedPartnerBooks(): Promise<PartnerBook[]> {
     .from("partner_books")
     .select("id,title,author,publisher,description,category,cover_image_url,retailer_name,destination_url,affiliate_url,link_type,affiliate_disclosure,published_at")
     .eq("status", "published")
+    // Supplier-direct listings stay hidden until checkout, order tracking and returns are live.
+    .eq("fulfilment_model", "affiliate")
     .order("published_at", { ascending: false });
 
   if (error) {
