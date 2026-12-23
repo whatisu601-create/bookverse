@@ -15,6 +15,10 @@ const faqs = [
     answer: "When an approved affiliate programme is available, a partner-book link will take you to the publisher or retailer to complete your purchase. That partner handles payment, delivery, returns and order support. Partner links will be clearly identified.",
   },
   {
+    question: "Will BOOKVERSE offer dropshipping?",
+    answer: "It is a planned option, not an active service. If approved suppliers agree to fulfilment terms, a supplier could ship a physical book directly to the customer after an order. Stock checks, delivery tracking, refunds, returns and checkout must be tested first. No dropship orders or payments are currently accepted.",
+  },
+  {
     question: "Does BOOKVERSE earn money from partner links?",
     answer: "Some approved partner links may earn BOOKVERSE a commission if a qualifying purchase is made. This will be disclosed clearly. A commission does not mean BOOKVERSE is the seller, and partner programme terms may vary.",
   },
@@ -38,7 +42,7 @@ const faqs = [
 
 export const metadata = {
   title: "Help & FAQ",
-  description: "Answers about BOOKVERSE previews, partner books, purchases, downloads, and account access.",
+  description: "Answers about BOOKVERSE previews, partner books, fulfilment, purchases, downloads, and account access.",
 };
 
 export default function HelpPage() {
