@@ -16,8 +16,8 @@ create table if not exists public.partner_books (
   metadata_verified_at timestamptz,
   status text not null default 'draft' check (status in ('draft', 'review', 'published', 'paused')),
   created_by uuid references auth.users(id) on delete set null,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
+  created_at timestamptz not null default pg_catalog.now(),
+  updated_at timestamptz not null default pg_catalog.now(),
   published_at timestamptz,
   constraint partner_books_publish_requirements check (
     status <> 'published'
@@ -64,11 +64,12 @@ grant insert, update, delete on public.partner_books to authenticated;
 create or replace function public.set_partner_books_updated_at()
 returns trigger
 language plpgsql
-as $$
+set search_path = ''
+as $
 begin
-  new.updated_at = now();
+  new.updated_at = pg_catalog.now();
   if new.status = 'published' and (tg_op = 'INSERT' or old.status is distinct from 'published') then
-    new.published_at = coalesce(new.published_at, now());
+    new.published_at = coalesce(new.published_at, pg_catalog.now());
   elsif new.status <> 'published' then
     new.published_at = null;
   end if;
