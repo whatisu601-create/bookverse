@@ -55,12 +55,31 @@ export default async function PartnersPage() {
           <p className="muted">We are preparing the catalogue and checking publisher permissions, retailer destinations and partner terms. No partner book is being promoted until those checks are complete.</p>
         </section>
       )}
+      <section className="partner-models" aria-labelledby="partner-models-title">
+        <p className="eyebrow">TWO WAYS TO DISCOVER BOOKS</p>
+        <h2 id="partner-models-title">One bookshelf. <em>Two fulfilment paths.</em></h2>
+        <div className="partner-model-grid">
+          <article className="partner-model-card partner-model-affiliate">
+            <span className="partner-model-index">01 / PARTNER REFERRAL</span>
+            <h3>Affiliate books</h3>
+            <p>Readers discover a title on BOOKVERSE and complete the purchase on the publisher or retailer's website. The partner takes payment, ships the book and handles order support.</p>
+            <span className="partner-model-state">PLANNED · LINKS NOT ACTIVE</span>
+          </article>
+          <article className="partner-model-card partner-model-dropship">
+            <span className="partner-model-index">02 / SUPPLIER FULFILMENT</span>
+            <h3>Dropshipped books</h3>
+            <p>In a future phase, an approved supplier could dispatch a physical book directly to the reader after an order on BOOKVERSE. This requires verified stock, agreed pricing, delivery tracking, returns terms and a working checkout.</p>
+            <span className="partner-model-state">FUTURE PHASE · CHECKOUT NOT ACTIVE</span>
+          </article>
+        </div>
+        <p className="partner-model-footnote">We will not accept orders or display a book as available through dropshipping until the supplier agreement, fulfilment process, customer protections and payment setup have been reviewed and tested.</p>
+      </section>
       <section className="partner-intro" aria-labelledby="partner-how">
         <div>
           <p className="eyebrow">HOW IT WILL WORK</p>
-          <h2 id="partner-how">Discover here.<br /><em>Purchase with our partners.</em></h2>
+          <h2 id="partner-how">Discover here.<br /><em>Choose how it arrives.</em></h2>
         </div>
-        <p className="muted">When a partner programme is approved, a book page may link to the publisher or retailer. If a qualifying purchase earns BOOKVERSE a commission, that relationship will be disclosed clearly. The partner handles the sale, payment, delivery and customer service.</p>
+        <p className="muted">Affiliate purchases will be completed by the retailer. For future dropship orders, BOOKVERSE would coordinate checkout and order updates while an approved supplier packs and ships the book. The seller, delivery, cancellation and returns responsibilities will be explained before any order is accepted.</p>
       </section>
       <section className="partner-shelves" aria-label="Planned book categories">
         {shelves.map((shelf) => (
