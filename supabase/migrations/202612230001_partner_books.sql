@@ -1,5 +1,3 @@
-create extension if not exists pgcrypto;
-
 create table if not exists public.partner_books (
   id uuid primary key default gen_random_uuid(),
   title text not null check (length(trim(title)) between 1 and 180),
@@ -45,10 +43,19 @@ drop policy if exists "Admins can manage partner books" on public.partner_books;
 create policy "Admins can manage partner books"
   on public.partner_books for all
   to authenticated
-  using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+  using (
+    exists (
+      select 1 from public.user_roles ur
+      where ur.user_id = (select auth.uid())
+        and ur.role = 'admin'
+    )
+  )
   with check (
-    (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
-    and (created_by is null or created_by = auth.uid())
+    exists (
+      select 1 from public.user_roles ur
+      where ur.user_id = (select auth.uid())
+        and ur.role = 'admin'
+    )
   );
 
 grant select on public.partner_books to anon, authenticated;
@@ -60,8 +67,10 @@ language plpgsql
 as $$
 begin
   new.updated_at = now();
-  if new.status = 'published' and old.status is distinct from 'published' then
-    new.published_at = now();
+  if new.status = 'published' and (tg_op = 'INSERT' or old.status is distinct from 'published') then
+    new.published_at = coalesce(new.published_at, now());
+  elsif new.status <> 'published' then
+    new.published_at = null;
   end if;
   return new;
 end;
@@ -69,5 +78,5 @@ $$;
 
 drop trigger if exists partner_books_updated_at on public.partner_books;
 create trigger partner_books_updated_at
-before update on public.partner_books
+before insert or update on public.partner_books
 for each row execute function public.set_partner_books_updated_at();
